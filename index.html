@@ -269,22 +269,39 @@ h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: -0.004em; font-we
 .js .reveal { opacity: 0; transform: translate3d(0, var(--rise), 0); transition: opacity var(--d-slow) var(--ease), transform var(--d-slow) var(--ease); }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
-/* ===================== trust strip ===================== */
-.trust { padding-bottom: var(--section); }
-.trust .caption { margin-bottom: var(--s-5); text-transform: uppercase; letter-spacing: .08em; }
-.trials { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line-subtle); }
-.trial { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); padding: var(--s-5) var(--s-4) 0 0; }
-.trial b { font: 400 1.25rem/1.2 var(--f-serif); color: var(--ink-strong); letter-spacing: -0.005em; white-space: nowrap; }
-.trial i { font: italic 400 var(--t-small)/1.4 var(--f-serif); color: var(--ink-3); }
-.trial img { margin-top: var(--s-4); height: var(--h, 15px); width: auto; filter: var(--logo-filter); opacity: var(--logo-opacity); }
-.trial img.novartis { --h: 12px; }
-.trial img.astrazeneca { --h: 17px; }
-.trial img.bayer { --h: 22px; }
-.trial img.nhlbi { --h: 21px; }
-.trial img.akebia { --h: 13px; }
-.trust .note { margin-top: var(--s-6); font-size: var(--t-caption); line-height: 1.5; color: var(--ink-3); max-width: var(--prose); }
-@media (max-width: 1024px) { .trials { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-5); } }
-@media (max-width: 560px) { .trials { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ===================== trial ribbon (hero) =====================
+   Kept from main as a slow, pausable marquee and restyled to the tokens.
+   Two identical sets scroll -50% for a seamless loop; reduced motion gets a static, swipeable row. */
+.ribbon { margin-top: var(--s-8); display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--s-5); border-block: 1px solid var(--line-subtle); }
+.ribbon-label { padding-block: var(--s-5); font: 500 var(--t-caption)/1.5 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.marquee { overflow: hidden; padding-block: var(--s-5); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); border-radius: var(--r-chip); }
+.marquee:focus-visible { box-shadow: var(--focus); }
+.rb-track { display: flex; width: max-content; animation: rb-marquee 64s linear infinite; }
+.marquee:hover .rb-track, .marquee:focus-within .rb-track { animation-play-state: paused; }
+.rb-set { display: flex; flex: none; }
+.rb-trial { display: flex; flex-direction: column; width: 13rem; padding-inline: var(--s-5); border-left: 1px solid var(--line-subtle); white-space: nowrap; }
+.rb-trial b { font: 400 1.375rem/1.1 var(--f-serif); letter-spacing: -0.005em; color: var(--ink-strong); font-variation-settings: "opsz" 36; }
+.rb-trial .drug { margin-top: var(--s-1); font-size: var(--t-small); line-height: 1.4; color: var(--ink-3); }
+.rb-trial .sponsor { margin-top: auto; padding-top: var(--s-4); display: flex; align-items: center; height: calc(var(--s-4) + 24px); }
+.rb-trial img { height: var(--h, 15px); width: auto; filter: var(--logo-filter); opacity: var(--logo-opacity); }
+.rb-trial img.novartis { --h: 12px; }
+.rb-trial img.astrazeneca { --h: 17px; }
+.rb-trial img.bayer { --h: 22px; }
+.rb-trial img.nhlbi { --h: 21px; }
+.rb-trial img.akebia { --h: 13px; }
+@keyframes rb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 720px) {
+  .ribbon { grid-template-columns: minmax(0, 1fr); }
+  .ribbon-label { padding-block: var(--s-4) 0; }
+  .marquee { padding-block: var(--s-4); }
+  .rb-trial { width: 11.5rem; padding-inline: var(--s-4); }
+  .rb-trial b { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .rb-track { animation: none; }
+  .rb-set[aria-hidden="true"] { display: none; }
+}
 
 /* ===================== audiences ===================== */
 .audiences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
@@ -486,8 +503,33 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
         <a class="btn btn-primary" href="#contact">Talk to Us</a>
         <a class="link" href="#evidence">Read the Evidence</a>
       </div>
+      <div class="ribbon rise" style="--delay:220ms" aria-label="Global outcome trials led or adjudicated by the Brigham group">
+        <p class="ribbon-label">From the Brigham group that led or adjudicated</p>
+        <div class="marquee" tabindex="0" aria-label="Trials, treatments and sponsors. Hover or focus to pause.">
+          <div class="rb-track">
+          <div class="rb-set" role="list">
+            <span class="rb-trial" role="listitem"><b>PARAGON-HF</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt="Novartis"></span></span>
+            <span class="rb-trial" role="listitem"><b>PARADISE-MI</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt="Novartis"></span></span>
+            <span class="rb-trial" role="listitem"><b>DELIVER</b><span class="drug">dapagliflozin</span><span class="sponsor"><img class="astrazeneca" src="media/logos/astrazeneca.png" alt="AstraZeneca"></span></span>
+            <span class="rb-trial" role="listitem"><b>FINEARTS-HF</b><span class="drug">finerenone</span><span class="sponsor"><img class="bayer" src="media/logos/bayer.svg" alt="Bayer"></span></span>
+            <span class="rb-trial" role="listitem"><b>INVESTED</b><span class="drug">influenza vaccine</span><span class="sponsor"><img class="nhlbi" src="media/logos/nhlbi.svg" alt="NHLBI"></span></span>
+            <span class="rb-trial" role="listitem"><b>PRO2TECT</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt="Akebia"></span></span>
+            <span class="rb-trial" role="listitem"><b>INNO2VATE</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt="Akebia"></span></span>
+          </div>
+          <div class="rb-set" aria-hidden="true">
+            <span class="rb-trial"><b>PARAGON-HF</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt=""></span></span>
+            <span class="rb-trial"><b>PARADISE-MI</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt=""></span></span>
+            <span class="rb-trial"><b>DELIVER</b><span class="drug">dapagliflozin</span><span class="sponsor"><img class="astrazeneca" src="media/logos/astrazeneca.png" alt=""></span></span>
+            <span class="rb-trial"><b>FINEARTS-HF</b><span class="drug">finerenone</span><span class="sponsor"><img class="bayer" src="media/logos/bayer.svg" alt=""></span></span>
+            <span class="rb-trial"><b>INVESTED</b><span class="drug">influenza vaccine</span><span class="sponsor"><img class="nhlbi" src="media/logos/nhlbi.svg" alt=""></span></span>
+            <span class="rb-trial"><b>PRO2TECT</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt=""></span></span>
+            <span class="rb-trial"><b>INNO2VATE</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt=""></span></span>
+          </div>
+          </div>
+        </div>
+      </div>
       <!-- TODO: replace this rendered sketch with a real screenshot of the Anjana adjudicator workspace (dark and light versions, no browser chrome). -->
-      <figure class="rise bleed" style="--delay:240ms">
+      <figure class="rise bleed" style="--delay:280ms">
         <div class="plate" data-fig="fig6" data-label="the adjudicator workspace">
           <div class="frame">
             <img class="poster" alt="The Anjana adjudicator workspace: a queue of events with AI recommendations; the redacted source dossier on the left and the AI recommendation, Reject HF hospitalization, with criteria and evidence counts on the right; a decision form signed by the adjudicator." src="" fetchpriority="high">
@@ -499,23 +541,6 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
           <span class="ctrls"><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span>
         </figcaption>
       </figure>
-    </div>
-  </section>
-
-  <!-- ================= TRUST ================= -->
-  <section class="trust wrap" aria-labelledby="trust-label">
-    <div class="page">
-      <p class="caption" id="trust-label">From the Brigham group that led or adjudicated</p>
-      <ul class="trials">
-        <li class="trial"><b>PARAGON-HF</b><i>sacubitril/valsartan</i><img class="novartis" src="media/logos/novartis.svg" alt="Novartis" loading="lazy"></li>
-        <li class="trial"><b>PARADISE-MI</b><i>sacubitril/valsartan</i><img class="novartis" src="media/logos/novartis.svg" alt="Novartis" loading="lazy"></li>
-        <li class="trial"><b>DELIVER</b><i>dapagliflozin</i><img class="astrazeneca" src="media/logos/astrazeneca.png" alt="AstraZeneca" loading="lazy"></li>
-        <li class="trial"><b>FINEARTS-HF</b><i>finerenone</i><img class="bayer" src="media/logos/bayer.svg" alt="Bayer" loading="lazy"></li>
-        <li class="trial"><b>INVESTED</b><i>influenza vaccine</i><img class="nhlbi" src="media/logos/nhlbi.svg" alt="NHLBI" loading="lazy"></li>
-        <li class="trial"><b>PRO2TECT</b><i>vadadustat</i><img class="akebia" src="media/logos/akebia.svg" alt="Akebia" loading="lazy"></li>
-        <li class="trial"><b>INNO2VATE</b><i>vadadustat</i><img class="akebia" src="media/logos/akebia.svg" alt="Akebia" loading="lazy"></li>
-      </ul>
-      <p class="note">Brigham and Women's Hospital Clinical Trials Endpoints Center · Mass General Brigham · Harvard Medical School. Sponsor names identify each trial's funder and do not imply endorsement of Anjana.</p>
     </div>
   </section>
 
