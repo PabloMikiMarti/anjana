@@ -16,7 +16,7 @@ def elbow(points, color=None, tip=True):
 # =====================================================================
 class Committee(Scene):
     def construct(self):
-        self.add(kicker("Fig. 1 · How events are adjudicated today"))
+        self.add(kicker("How events are adjudicated today"))
         N = Narrator(self, 7)
 
         SITE = station(i_globe()).move_to([-5.95, 0.85, 0])
@@ -154,7 +154,7 @@ class Committee(Scene):
 # =====================================================================
 class TwoReaders(Scene):
     def construct(self):
-        self.add(kicker("Fig. 2 · The committee's logic, with two AI readers"))
+        self.add(kicker("The committee's logic, with two AI readers"))
         N = Narrator(self, 6)
         yc, yt, yb = 0.2, 1.5, -1.1
         pD = np.array([-5.6, yc, 0])
@@ -263,7 +263,7 @@ class TwoReaders(Scene):
 # =====================================================================
 class Evidence(Scene):
     def construct(self):
-        self.add(kicker("Fig. 3 · Every decision shows its work"))
+        self.add(kicker("Every decision shows its work"))
         N = Narrator(self, 3)
         sheet = Rectangle(width=6.3, height=5.75, stroke_color=P["ink"], stroke_width=1.4,
                           fill_color=P["soft"], fill_opacity=1).move_to([-3.45, 0.1, 0]).set_z_index(-2)
@@ -334,7 +334,7 @@ class Evidence(Scene):
 # =====================================================================
 class Triage(Scene):
     def construct(self):
-        self.add(kicker("Fig. 4 · Triage at trial scale · DELIVER"))
+        self.add(kicker("Triage at trial scale · DELIVER"))
         N = Narrator(self, 4)
         counts, hf = [7, 10, 16, 21, 46], [1, 3, 11, 18, 44]
         pct = ["17%", "32%", "66%", "85%", "96%"]
@@ -424,7 +424,7 @@ class Triage(Scene):
 # =====================================================================
 class Forest(Scene):
     def construct(self):
-        self.add(kicker("Fig. 5 · Same trial result, either way"))
+        self.add(kicker("Same trial result, either way"))
         N = Narrator(self, 2)
         x0, x1 = -1.9, 3.3
         lo, hi = np.log(0.6), np.log(1.2)
@@ -565,7 +565,7 @@ class Flow(Scene):
 def mark(s=0.22):
     a = Circle(radius=s, stroke_color=P["ink"], stroke_width=1.6).shift(LEFT * s * 0.55)
     b = Circle(radius=s, stroke_color=P["ink"], stroke_width=1.6).shift(RIGHT * s * 0.55)
-    lens = Intersection(a, b, stroke_width=0, fill_color=P["amber"], fill_opacity=1)
+    lens = Intersection(a, b, stroke_width=0, fill_color=P["muted"], fill_opacity=1)
     return VGroup(lens, a, b)
 
 
@@ -580,7 +580,7 @@ def cross(size=0.16, color=None):
 
 class App(Scene):
     def construct(self):
-        self.add(kicker("Fig. 6 · Anjana, the adjudicator's cockpit"))
+        self.add(kicker("Anjana, the adjudicator's cockpit"))
         N = Narrator(self, 5)
         W = RoundedRectangle(corner_radius=0.1, width=13.2, height=6.1, stroke_color=P["ink"], stroke_width=1.4,
                              fill_color=P["soft"], fill_opacity=1).move_to([0, 0.12, 0])

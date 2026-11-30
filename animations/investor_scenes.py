@@ -40,7 +40,7 @@ def dot_grid(n, cols, sp=0.22, r=0.06, color=None, fill=1.0):
 # =====================================================================
 class AIPipeline(Scene):
     def construct(self):
-        kick = kicker("Fig. 7 · AI is filling the clinical pipeline")
+        kick = kicker("AI is filling the clinical pipeline")
         self.add(kick)
         N = Narrator(self, 5)
 
@@ -198,7 +198,7 @@ class SpecialtyReuse(Scene):
         return VGroup(k, t, s, g), col
 
     def construct(self):
-        self.add(kicker("Fig. 8 · One engine, more specialties"))
+        self.add(kicker("One engine, more specialties"))
         N = Narrator(self, 4)
 
         # ---- the engine: five modules ----

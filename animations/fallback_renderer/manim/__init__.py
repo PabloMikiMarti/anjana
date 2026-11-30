@@ -27,6 +27,26 @@ def _fontfile(name, weight):
     if name.startswith('SdM'): return 'SdMManim-Regular.ttf'
     if 'Newsreader' in name: return 'newsreader-400-normal.ttf'
     return {'MEDIUM':'ibm-plex-sans-500-normal.ttf','SEMIBOLD':'ibm-plex-sans-600-normal.ttf','BOLD':'ibm-plex-sans-600-normal.ttf'}.get(weight,'ibm-plex-sans-400-normal.ttf')
+# Glyphs the bundled fonts lack (arrows, ≈, κ) fall back to a system face, as Pango does under Manim.
+_SYSFONTS={'FreeSerif':'/usr/share/fonts/truetype/freefont/FreeSerif.ttf','FreeSerif/ITALIC':'/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf',
+           'sans':'/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf','serif':'/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'}
+_cmaps={}
+def _has(fn,ch):
+    if fn not in _cmaps:
+        try:
+            from fontTools.ttLib import TTFont
+            _cmaps[fn]=set(TTFont(os.path.join(FONTDIR,fn)).getBestCmap())
+        except Exception: _cmaps[fn]=None
+    return _cmaps[fn] is None or ord(ch) in _cmaps[fn]
+def _charfont(fn,ch,t2f,t2s):
+    if t2f and ch in t2f:
+        key=t2f[ch]+('/ITALIC' if t2s and t2s.get(ch)=='ITALIC' else '')
+        cand=_SYSFONTS.get(key) or _SYSFONTS.get(t2f[ch])
+        if cand and os.path.exists(cand): return cand
+        fn=_fontfile(t2f[ch],'NORMAL')
+    if _has(fn,ch): return fn
+    alt=_SYSFONTS['serif' if fn.startswith(('SdM','newsreader')) else 'sans']
+    return alt if os.path.exists(alt) else fn
 def _font(fn, size):
     k=(fn, size)
     if k not in _fonts: _fonts[k]=ImageFont.truetype(os.path.join(FONTDIR,fn), size)
@@ -160,6 +180,25 @@ class Mobject:
             if acc+s>=d: return p[i]+(p[i+1]-p[i])*((d-acc)/s if s else 0)
             acc+=s
         return p[-1].copy()
+    def get_length(self):
+        P=np.vstack([self.pts,self.pts[:1]]) if self.closed and len(self.pts) else self.pts
+        return float(np.linalg.norm(np.diff(P,axis=0),axis=1).sum()) if len(P)>1 else 0.0
+    @property
+    def points(self): return self.pts
+    def append_points(self,p):
+        p=np.array(p,float).reshape(-1,3); self.pts=np.vstack([self.pts,p]) if len(self.pts) else p; return self
+    def add_updater(self,f,**kw):
+        if not hasattr(self,'updaters'): self.updaters=[]
+        self.updaters.append(f); return self
+    def clear_updaters(self): self.updaters=[]; return self
+    def become(self,o):
+        c=_copy.deepcopy(o)
+        self.submobjects=c.submobjects; self.pts=c.pts; self.stroke=c.stroke; self.fill=c.fill
+        self.sw=c.sw; self.fo=c.fo; self.so=c.so; self.closed=c.closed; self.om=c.om; self.partial=c.partial
+        return self
+    def set_z_index(self,z,family=True):
+        for m in (self.family() if family else [self]): m.z=z
+        return self
     @property
     def animate(self): return _Anim(self)
 class _Anim:
@@ -202,6 +241,41 @@ class Line(Mobject):
         if L>0 and buff: s,e=s+d/L*buff,e-d/L*buff
         super().__init__([s,e],color=color,**kw)
 class DashedLine(Line): pass
+class CubicBezier(Mobject):
+    def __init__(self,a0,h0,h1,a1,**kw):
+        a0,h0,h1,a1=(np.array(v,float) for v in (a0,h0,h1,a1)); t=np.linspace(0,1,48)[:,None]
+        pts=(1-t)**3*a0+3*(1-t)**2*t*h0+3*(1-t)*t**2*h1+t**3*a1
+        super().__init__(pts,**kw)
+class ValueTracker(Mobject):
+    """Holds a number in its single point, so the generic state interpolation animates it."""
+    def __init__(self,value=0.0,**kw): super().__init__([[value,0,0]],stroke_width=0)
+    def get_value(self): return float(self.pts[0][0])
+    def set_value(self,v): self.pts=np.array([[float(v),0,0]]); return self
+def _clip(subject,clip):
+    # Sutherland-Hodgman: subject polygon clipped by a convex clip polygon (both counter-clockwise, 2D)
+    def inside(p,a,b): return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>=0
+    def cross(p,q,a,b):
+        x1,y1,x2,y2,x3,y3,x4,y4=p[0],p[1],q[0],q[1],a[0],a[1],b[0],b[1]
+        den=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)
+        if abs(den)<1e-12: return q
+        t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/den
+        return [x1+t*(x2-x1),y1+t*(y2-y1),0]
+    out=[list(p) for p in subject]
+    for i in range(len(clip)):
+        a,b=clip[i],clip[(i+1)%len(clip)]; inp=out; out=[]
+        if not inp: break
+        s=inp[-1]
+        for e in inp:
+            if inside(e,a,b):
+                if not inside(s,a,b): out.append(cross(s,e,a,b))
+                out.append(e)
+            elif inside(s,a,b): out.append(cross(s,e,a,b))
+            s=e
+    return out
+class Intersection(Mobject):
+    """Intersection of two convex closed shapes (enough for the overlapping-circle lens)."""
+    def __init__(self,a,b,**kw):
+        super().__init__(_clip(a.pts,b.pts),closed=True,**kw)
 class _Tip(Mobject): pass
 class Arrow(Line):
     def __init__(self,start=LEFT,end=RIGHT,buff=0.25,tip_length=0.35,max_tip_length_to_length_ratio=0.25,color='#FFFFFF',stroke_width=6,**kw):
@@ -216,18 +290,21 @@ class SurroundingRectangle(RoundedRectangle):
         super().__init__(width=m.width+2*buff,height=m.height+2*buff,corner_radius=corner_radius,color=color,**kw); self.move_to(m)
 class Glyph(Mobject): pass
 class Text(Mobject):
-    def __init__(self,text,font='',font_size=48,color='#FFFFFF',weight='NORMAL',slant='NORMAL',**kw):
+    def __init__(self,text,font='',font_size=48,color='#FFFFFF',weight='NORMAL',slant='NORMAL',t2f=None,t2s=None,**kw):
         super().__init__(color=color,fill_opacity=1.0,stroke_width=0); self.text=text
         fn=_fontfile(font,weight); f=_font(fn,1000); em=K*font_size; s=em/1000.0
         lines=text.split('\n'); y=0.0
         for li,line in enumerate(lines):
+            extra=0.0  # width difference introduced by glyphs drawn from a fallback face
             for i,ch in enumerate(line):
+                cf=_charfont(fn,ch,t2f,t2s); fc=f if cf==fn else _font(cf,1000)
+                adv=(f.getlength(line[:i]) if i else 0)+extra
+                if cf!=fn: extra+=fc.getlength(ch)-f.getlength(ch)
                 if ch.isspace(): continue
-                adv=f.getlength(line[:i]) if i else 0
-                l,t,r,b=f.getbbox(ch,anchor='ls')
+                l,t,r,b=fc.getbbox(ch,anchor='ls')
                 if r-l<=0 or b-t<=0: continue
                 g=Glyph([[(adv+l)*s,-b*s+y,0],[(adv+r)*s,-t*s+y,0]],color=color,fill_opacity=1.0,stroke_width=0)
-                g.ch=ch; g.fn=fn; g.l,g.t,g.r,g.b=l,t,r,b; g.h0=(b-t)*s; g.em0=em
+                g.ch=ch; g.fn=cf; g.l,g.t,g.r,g.b=l,t,r,b; g.h0=(b-t)*s; g.em0=em
                 self.add(g)
             y-=em*1.2
         self.move_to(ORIGIN)
@@ -323,6 +400,23 @@ class AnimationGroup(Animation):
         for i,an in enumerate(self.anims):
             if not self.started[i]: an.begin(scene); self.started[i]=True
             an.finish(scene)
+class Transform(Animation):
+    """Cross-fade the source into a copy of the target; the source object ends up looking like the target."""
+    def __init__(self,mobject,target,**kw): super().__init__(mobject,**kw); self.target=target
+    def begin(self,scene): self.src_om=[x.om for x in self.mobject.family()]; self.swapped=False
+    def _swap(self):
+        c=_copy.deepcopy(self.target); m=self.mobject
+        m.submobjects=c.submobjects; m.pts=c.pts; m.stroke=c.stroke; m.fill=c.fill; m.sw=c.sw; m.fo=c.fo; m.so=c.so; m.closed=c.closed
+        self.dst_om=[x.om for x in m.family()]; self.swapped=True
+    def interpolate(self,a):
+        t=self.rate_func(a)
+        if t<0.5:
+            for x,o in zip(self.mobject.family(),self.src_om): x.om=o*(1-2*t)
+        else:
+            if not self.swapped: self._swap()
+            for x,o in zip(self.mobject.family(),self.dst_om): x.om=o*(2*t-1)
+    def finish(self,scene): self.interpolate(1.0)
+ReplacementTransform=Transform
 class LaggedStart(AnimationGroup):
     def __init__(self,*anims,lag_ratio=0.05,**kw): super().__init__(*anims,lag_ratio=lag_ratio,**kw)
 Succession=AnimationGroup
@@ -366,13 +460,17 @@ class Scene:
     def px(self,p): return (self.W*SS/2+p[0]*self.pxu*SS, self.H*SS/2-p[1]*self.pxu*SS)
     def frame(self):
         self.nframes+=1
+        for m in self.mobjects:
+            for x in m.family():
+                for f in getattr(x,'updaters',()): f(x)
         if not self.out: return
         im=Image.new('RGB',(self.W*SS,self.H*SS),self.bg); d=ImageDraw.Draw(im,'RGBA')
-        seen=set()
+        seen=set(); order=[]
         for m in self.mobjects:
             for x in m.family():
                 if id(x) in seen: continue
-                seen.add(id(x)); self.draw(d,x)
+                seen.add(id(x)); order.append(x)
+        for x in sorted(order,key=lambda x:getattr(x,'z',0)): self.draw(d,x)
         im=im.resize((self.W,self.H),Image.LANCZOS)
         if self.proc is None:
             self.proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{self.W}x{self.H}',
