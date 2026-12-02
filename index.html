@@ -305,16 +305,16 @@ h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: -0.004em; font-we
 
 /* ===================== section rail =====================
    Desktop: each section's label turns vertical in the left gutter and stays pinned
-   while that section is on screen; the next section's label takes over as it arrives.
-   The rail is a zero-height sticky strip, so it never pushes content. Phones and
-   tablets keep the inline label instead. */
+   while that section is on screen. The rail is a zero-width sticky float as tall as
+   its label, so it never pushes content and stops when its bottom reaches the end of
+   its own section (a long label never hangs into the next one). Phones and tablets
+   keep the inline label instead. */
 .rail { display: none; }
 @media (min-width: 1025px) {
-  .page { position: relative; }
-  .rail { display: block; position: sticky; top: calc(var(--header) + var(--s-6)); height: 0; z-index: 1; grid-column: 1 / -1; }
-  .rail span { position: absolute; top: 0; left: calc(var(--gutter-l) / -2 - .7em);
+  .rail { display: block; float: left; width: 0; position: sticky; top: calc(var(--header) + var(--s-6)); z-index: 1; }
+  .rail span { display: flex; align-items: center; gap: var(--s-3); width: max-content;
+    margin-left: calc(var(--gutter-l) / -2 - .7em);
     writing-mode: vertical-rl; transform: rotate(180deg);
-    display: flex; align-items: center; gap: var(--s-3);
     font: 500 var(--t-caption)/1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
   .rail span::after { content: ""; width: 1px; height: var(--s-6); background: var(--line-strong); }
   .head > .eyebrow { display: none; }
@@ -914,8 +914,9 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
 
   <!-- ================= SECURITY ================= -->
   <section class="band security wrap" id="security" aria-labelledby="sec-h">
-    <div class="page grid">
+    <div class="page">
       <div class="rail" aria-hidden="true"><span>Security</span></div>
+      <div class="grid">
       <div class="head reveal">
         <p class="eyebrow">Security</p>
         <h2 id="sec-h">An Audit Trail for Every Decision</h2>
@@ -924,6 +925,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
         <p>Each decision carries the criteria checked, the quoted source sentences and the adjudicator's sign-off, so a reviewer can trace the endpoint back to the record. Records shown on this site are synthetic.</p>
         <p class="todo"><b>TODO:</b>Describe hosting, data handling, de-identification, access control and audit logging as actually implemented. Add certification badges only for certifications held (none are claimed today).</p>
       </div>
+    </div>
     </div>
   </section>
 
