@@ -409,6 +409,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
 .facts .stat h4 { margin-top: var(--s-1); }
 .facts .stat .num { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .facts .arr { display: inline-block; width: .7em; height: .35em; vertical-align: .18em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { .facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
 .takeaway { margin-top: var(--block); font: 400 var(--t-quote)/1.3 var(--f-serif); font-style: italic; letter-spacing: -0.01em; color: var(--ink-strong); max-width: 40rem; }
@@ -812,7 +813,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
       </div>
       <div class="facts">
         <article class="stat reveal">
-          <p class="num">15 <svg class="arr" viewBox="0 0 24 12" role="img" aria-label="to"><path d="M2 6h19M16 1.5L21 6l-5 4.5"/></svg> 117</p>
+          <p class="num">15 <svg class="arr" viewBox="0 0 24 12" aria-hidden="true"><path d="M2 6h19M16 1.5L21 6l-5 4.5"/></svg><span class="sr-only"> to </span> 117</p>
           <h4>AI-enabled drugs in human trials</h4>
           <p class="small">Early 2022 to December 2025; two independent counts.</p>
           <a class="src" href="#growth-source-2">Jayatunga 2022 · Haque 2026</a>
@@ -923,7 +924,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
       </div>
       <div class="prose reveal">
         <p>Each decision carries the criteria checked, the quoted source sentences and the adjudicator's sign-off, so a reviewer can trace the endpoint back to the record. Records shown on this site are synthetic.</p>
-        <p class="todo"><b>TODO:</b>Describe hosting, data handling, de-identification, access control and audit logging as actually implemented. Add certification badges only for certifications held (none are claimed today).</p>
+        <!-- TODO: describe hosting, data handling, de-identification, access control and audit logging as actually implemented. Add certification badges only for certifications held (none are claimed today). Kept out of the live page until written. -->
       </div>
     </div>
     </div>
