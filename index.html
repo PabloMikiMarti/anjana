@@ -3,160 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-try {
-  const savedTheme = localStorage.getItem('anjana-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    document.documentElement.dataset.theme = savedTheme;
-  }
-} catch {}
-</script>
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
-<body>
-<title>Anjana</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* Theme before first paint: a saved choice wins, otherwise the system setting. */
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.add('js');
+  try { t = localStorage.getItem('anjana-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.dataset.theme = t;
+})();
+</script>
+<title>Anjana · AI copilot for clinical events committees</title>
 <meta name="description" content="An AI copilot for clinical events committees, validated against gold-standard adjudication in global cardiovascular outcome trials.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Crect width='30' height='20' fill='%230f0e0d'/%3E%3Ccircle cx='11' cy='10' r='7' fill='none' stroke='%23fafaf9' stroke-width='1.6'/%3E%3Ccircle cx='19' cy='10' r='7' fill='none' stroke='%23fafaf9' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-@font-face { font-family: "Serif de Muestra"; src: url(data:font/woff2;base64,d09GMgABAAAAAE5sAAwAAAAAopgAAE4VAAAZmgAAAAAAAAAAAAAAAAAAAAAAAAAAG4EiHII4BmAAgmAKgqtUgdEGATYCJAODIAuBVAAEIAWFXweFDBukc0UHatg4ANDz7DxHImzUXGUZFbVikxIC/58SuCFTKsbtL22QtnBc1HIlxbglE0F7qeUManwZ37Yt42uEfmr3xdfcpmwRQyLTl2/7XrnrFJ06CMqP+4NilOEpZ2DbyJ/k5B3idfPvjQQSVhaQMDSbLcmGnZBFYGcxVQJJYMtOAAdDtgtlSm11M7RVcaK2rtHhqO5ax+x01tb+Xxsg4CUwEXT4/uzeo2gjqpguXptAwJuGIhzBRDT0y/U/gH9/HRvGuoEH4pPU/Um3vv3t3zaCnNjCiWnRiVW/6khL2nmjEeSNJEFOQtj1EzhzAEF2dToAdPN5fEi9T827DxHg4Fw3/82Vn90bvNx+AdGtIDomXZ+bVuflvMMwJc3Ue27pcIWrOnTFUnc7ZUuPJbcKqtVyX9wdQuMkCMXjLLGJhRyt7s+gmzANwQ3GgIf2/+33q76LiDSdcyiRxKFRKiHyZ+bLZXCxkAidZrZiEtIuDfo2a0k05Q15QzNLaiFFixs3aQvr/6dqfguu7D0OubK7FJrSbYW57808YAYMGpBcChQ3gIrgRkBahzRUcEip2uPO3Q+RckjVj13/K7fl5/nmRt9/Q2QXoiE1XRAuGqIq5qwgBagO2d3v0KapwlkLbzg7Ub8Z1SGqbfceznUwCIGnIqq+ON6++lLrkRQA6gABBAA8NgH44CjFANzvjuurgDsUAODXodDteW0VcJ4ZRaHgFZ1P4ZV6OqwFuGSSGGYIrSG8W5CKxldEmd5/XsSYrYXO3mIdxIFMBcuEuawIj7BexIpiT4QrOjTsHEGoHCXT0DTJ8WTAp6eV1fvZ18VmQEHLBoDysC5DUe/Ndq7mCCQQQy1DoQqNWvUZLB9GeGHzaUdqRwFBvRiihU1DlKuYDa1elMT7xebxi/Npx/uFyHEpU5drJgjXmDOJ54HImz8GjmChBKURPm4uAYpMOSwQeJJAmNBC0BoYKOZBK6DYARA/JTiO/ieQ//3fA8AoNOnGFvrsUUGveWoDgpSRgAZTNClXSyWSwXDGFGSeSNFk0uSq0myTaUd844QLvnPFNXfc89BLv3vtrY/+NyAEQZzpFDqN7v9vfPoEoOMKxRMlnlw6s0U2SnOk0v3+3ZQtFTIa8Om7eXIedSzwqTRuFbtqleKVKNQrn5FOlFQa6ln/b/l/wYOUB/IH0ZhCkEQpdBt3AVBPcT0wPSRDPrM88y04Cy2UKY0WXuui1MBVaUpH8GQoulAn8DMhkCu9K4hrwU3HakJchnJoVj6amvbMpYmwXpmXU2eI7s5hLNqwJuKNbF96C5TASKDOh7rZnNjfeKFfrN6d+AlzdtKvfr5uztv8tXO2FK79+tP5ibjvUApZzbLquekkS5knpSCQGOveG9pjNPgkc3P9tNyYCllq85Xx8eF1THY3V+hXnsUamJNGZmeT2Nw5WhZLx0l1c8kUxJV0FrLrl4R3l86ld7LjSa6ZXAJxriuPRuIRE6SahDAugxvGYDC4y9o8PWd5lH8YfZX+A24ubB83FyPGDS10w7gGGNOoJIwRe8MzRayBqtuy4BOEGktWWxwIZHZJAKOC9WgOR20KTIotUc9SiaUcxbV4PTBZwiEhV58eWOKRerHQ4x/6jio31STFtCORPZR5tvgEVsm4TpVkLWHTraZtephSmsrWMTaYrzFsITjRGgG3S1UXEtaFuheiMosPl8lEtUxWxU1K09/Yi3mBV7F/VqRNPIAk6aqBh6TtMbPVtaXf9HPlnyuBENMFh4JuvBpsAsoDy2suz45iD8/RLKpyweo0hBHuf6zoX/UhsS2xpM9k8ZddC1y6UyE3s5ygwLKUWLXRQ0gITeKKxImJsviXeT7ykIAfWEyNzrFit9laAd+KagQD+LdQMp2HSKE6rSTLakpt2yelASL+wSeJ8bF2kerEZIXo72+LMQc8zxPAI5wswy0Oik/cpOlm9Y3tW+WwCIjwBdNeL0cpBYpdy3JGOlPqqvVMjzZhUf9Qs6uCoLBdg82LIyl4NFkzyTeBryG4QMysz58Nyl6PTtAD6gBYMTqZvPeYCkEaZJnLbcRU2toLgo/0ugnJoBt483fAcMkwEqs0/TmGtMjzu8igOUh1mpB9Yp0qEj8Wnm5VbsXfikjIKF4OW0jIxt0ACHAo5eIe7uEZYGkFp/zdRJvrLrhrA49Qwir9TaPrNImpAmMLOzUz9kHAQGk0YIqNMZQ+ia6TyfW0Mx5Pev3utfbTW6jmg/F929o+rI7WW4lByyuMkyYkmGRsodcd5seFQNCjN+HMEzaqCOpaCsjyrQEwXGiWU8jaOrJB0h2eAk4gxAULFWgoiqtw12qO9yo8jah3X+RhaRO2XhvLaMglIQK67/a0hfxrDuMa0yhE9pfnWRAvKeFrFs1bqamaZf4bippU7sCyYn6F5X2t52NqNjQNiWnBPUm7XUPqfBUD65GtXOUiAR/2Ts0CAsrqE69ZLJxs/hhFPh9HSKHtS330qI0f+e3mZlbqmeawIhCHXgp8nrrkBKP62Z2lV11fPgHwoA/MmDPjwVNvbpwTqlCIx+cT32TawJA/fVlylxPouFWGAl35MPe2eH7qI4w0GpCBbiTAuG2xB15iSR8XmxGQBKqcHzkoNWI+PHJct/kL5P8N0CggwocOVFFZyJcZylmr5hT0/iVbsISzowQO/9fpwW5mQTiPQsWhp5RAUjKVa6WxGlo8RqnEtVdeFu4TX0A6itg+ay7cgnb6GFsnwLoDQOgPUhC8GWlr/EzI2FhiYXdf2/t2OwIy/kz8z4nFkSXsu5G3fD2LO9PK8/x2dAkQrHzeRwOiF+/pTZ1GDrLHQiDTgW0TzCC43FVCC8ItjcNc8OHZH2lTXX7/VttsfBwIA/yk5D4NvVMNTw8xLTt5Dja8Ue7sCRlFjTQaQL7ZhMxSITC4huWJdqa+Yg4R8fHlVqouCVcsGlmIMiittmyhuYO1ytlSWmRwj0b5q5JUwJdIUCeAq6nbVIslUzunC1oJ93q5k1aZzXh50RCSUZpmWYAAx23g8ar9paVDP/8ts4n4AWHaMiHiQC8ahPWdMKbqzt4szdcJ5fJZ5fAMar3+XeYZYy48szyhyyNnCJ8cZ10ESao8jgly4/8PLWNRDeIRz3K3M8pRSa1lUMq4ryl7KAAo1P0DFpBfGP3PCXbuHgMGMKci6E7GSHhsewR6lbz1m0W5Rt/X6vb2OM+TEo0cPYQ1kIqOdWNXSrPEiOP0g03ns+V1CpmVxs1qwa1PKBwhiH+KJj0dskl7NHKzRyk1TAJpp3QylXobWa/fSWxJd2wrPtAlBfTBwtpP2VKsVOSVm0sFBykSIq0nkHMvBJVLHgwLFs+nPcAo7kTqLXp7sspHrIyEMDtmVPQjPlzDQ/OjNtdWFf6bHjabXD5nAPMSLDUvNadUxM0TrmscMIIXiPRarqJklxs6Uqqk7mxJV1SdkaY80tr8ZsDyVvVaOJqflu/U8aZGYd72qyIacjrZuiMDn+IIJg9i7gMvGgMAxCalAQ0BAmyhOn6s1PH+eZKkWR38D8jGYNNrOlHUJ8wOkRBhYFDJA9sh2Rv+8E6qmcOCNzOlCjsnHR7LwQWJLvil0h6QJJ0sp7ZbgI8iYeRccM8zjjuxjDuz43gcuAfayRKAXcWKo7nTUL7ZoCwIZLPFEQdnT/BW5FW5GKwZzLRvdalWdV3Ie3RA92im7EEyNq0OVL6xh8GPjTggqwqR/K79RokMfaU8Uf+scFWs4WCkqlkAXupBoHWyDuJK0wtzg1WVTL7dr5aKoFqtsfiLagxVkr1yjWu6pCYHMwyPkA7K8FPfUJmj5COSsmPP3V3DFlmuMC5Hh9I2tCd4agaJ741jKSfhSkPbvra7zKpY1LCtg5aeD7hWAThqWJ516wQPvS3qUMvDia8RFdDxHC9bZsKinr2g7rz8kj9+itUKpmAg3j2P99X63uFPnVDPhs5ybvqaFGZ4mW/pmXrbVQpY8qGrO8+7Y36c0qhMu0PLmOlJWw45HOqIskTI8UG/ZFvvpLputW9v6n+87yGdjHUp/EXyjieZ4lCSUJahdSWh5wLxByX4N2q+Q1wlq2jDAGY0f5/OTQb1SshSzq08ZbqXD8NaLywSjsOTPvjXTBONymr5bQiUOYppvU73baVgeRRzNKrrjHteyqx8GmQvDuchLYNmF25WumheDtVdFuv60kTOboHSnzkpV8Wpn8NU5Pm5YP+liNqYR5viEHo/kYmowipS/YCn9IfRpKJwkflp9JMrNdI/+iwGzTlFNEmasy3xTHJL2ZrewW/XZyEbki7O5R5a4eeD7KDH0QhWmbGW7H8vsTDunf6BMEhY8MJTv2WR7g3/10dt2eU1n2czzjK06syUNnPlss4tpB8dtMj+tEQAVgDsTJCIumBzL0cpdKehEqIzqsbm4X9zLHKDaSRHExeDo3oXvkQZ17MENQRjYJA9L7zG1kb0AdKOwWR4fFDUC0VHMOpI83E4u9hXEfOcgeBOO5ZtcFMEEu5AnxPp8OVfGFir6yS6ZsMC3GSAph+S54sScSZ7V8FLenmSuKL6sl7dLR6207XnyUeBM3GbBhfsvAIpafGriVqfdM6A5DZmTGzOlRVkwLARVfYYjm0tex03ij2eEFL1Dm3COyQlT9SGCCy8EsBlMvTi/r31tF8/jeU/qHd5wgdhtd4MTE4Ia4p8JhOsz8aEcP4t/x8zZWOzYQnsqGkjkahC2AD4+cSHdzDhxKYs7+h11X1+EycPxfh5mtAbDYdprbNcDDH7SBjimp7kREeD4jFNA2NUtYdTYPNKpbx8633CCA2fwjePpQ5ZcTH4hViyZwCh+QQkV64YuB8IwswWRLXVVk2xfKRgcWQt+M4LaIw/Y5cdu0ibFay/LQAoi72jskx4yZcj8zrP7xfzu11P+7T7pdqZeVN+YpFvpYssYYea1mUQ3jSy4Q+8PQE0fsPpLptunMY2fQ8w1XwuUK9waKkG26Ws4zXp/yKO1ocewfFZB6yWSBeeyNUbHbJHDdmP5ioctbK7vc6ddWaZ8sG9PbE8KRxRco8An4S/RIblFMvRlVCKqKzAVRutR7mj3pFcMbIj8FTvd96RXawTpLcKuSMgkZzmikOXlsO/YFQmI9DBlvXYqzYf8euyhISrnpeyFoEB+aB0iH40Cn5VapPYGPmHAeeLdFc8vqSkKy1XyggD+NRR0aj6oQCgiZbr5V1udlCSU+sI4gvjKaBa4+xj3P1fCMP93v7aSEACHwKAbmnY55rghgH21OG+q3weEbZmkfQ7/HLSg65F9NRG1dcrBOtKvZo7r4GlnmfcugNQafgb3T68sGFMCCsegwtT19SXtDOU4rIm3B1JS8kXBdeWr9nSr8+lrMPQoompYvrT/MKSgpqPTyGeSEB+ZfZXUd+h63V6EoFoRx+a9G8r2CX7abv8ByaWCHnfLmWJ1z/iXGkIhra+S41IImV1XWx+zxuhHwWj4cU0eLblcUs1vqB3OD1frWVYztJUhUnMx13+VmHRmOYq22lN2bFwfFwu5KnaVOvh619/QcpvqTtXUcOyRxmX2mo+T5oRNtfQ/+R++xL9RHfh0h62BKkAEXiAzSA8VQRsPyKfF0HaZacecYIDpzwAQNVE1LF3s3XAnM//FHEARklL9+W8LhoUCB8fSrENrMk0OB7WNT5XJ4xUB8Cob4xQvPR3KFZP+hjn10nLEfJu8/Pm4+iL8lxA7j1vRAN1Fya5bLJaTYcDgSC9bGH+u/sopP5YgaB+gZEAVIJfoa9oqqBo0bcxAjgbi00KVMaaGGPfBRGErbXmy8HOsya9NidsStVfPh5FKvyovFOtG4CgZ7Yja257K3AESctbCGPegdsYInEwA98jWAYegtm9ksEK36Vx29BBdG2gUcBLhslHqtB+nArvS+RjAfiNSGjDh9qCpdIy5zsym+rys+FZLaGpBYnrfOU8qQltAimDt3Lbn0CcmDzemfku1Y6gTqjxwCWl7KteEJbyzZKq0w7ARGLehIe5Pza4OwsgpgMTDuM9XHLoBjGfpZkhsXoiQtzQKlRvEYCC9enIW8WxHAstILJ7lJ1o4lGGk5DJkSoZ/VQ/AeNdwt2U+0C6OisSx5hVt+fSgTvZkPC8FBzYq71w0OSrR7o7YcMm1j/iEC9HhNL3ek8gI8N2ipAYqrHRB5pEzh3P/g05n6uxCFtjuybrIl5KNDsIlarcSvm/dHmA/RJB0l3x+xIN3qav+Ckf8U+2K5TI2MIzDvhsGL9yWYEyBK+cqHJuwErK8AijPZcgOO5J3Iw//qCedI12Ww7P8S7yoB9chyGTjyj1jL0oa91OOeCTkkGXJYe7ws1L2ZQRlpsVI8siz/KpRCD6rcPpP1awGs+1w+dLIScW51RIcGbY45gePQ7xpzS266QWLmlgG37ebZGka//DOtXTzWb1Jc3tsVORAJobavGBMiVRTHOozujUqcA6ARFXpi+pqtSf3vxVCTa868Fbp567A3czIwEOH81A0lTuN9s5Ns0JR9DElY4mr67QxLQqnaa0rQON17wPcrS7fMtvrttNi59OH6CZ8kKSuMjPUrKrtNg8uVtr1VUKFXuWFiFOvnBGYat5RVUnKQVFOAN+qtm0MWo0B9npLFlFb7Of22hQA4mxU4ocorFeI0eggMmTynw07LqzvubsAt/7ho+cW/PVME0hz8hOk26WsfYorjXkk5fe/18gYH3g5Na6yy8Dl5fcwwTluL5FYTmXxpvSqz4/Y5t6QD1HuXCzQ5x+nmAzQVpj/xV+h3bwCWWkfiLCLbHf0KqfijNvyuhz57UHvJ9EVZt6Rf57KZHQlq2CtFzSyumulUM3RnHdNVJCDqzJB4vqZjFwGRo7r8dEmoM2rxJE7CDuY6zxAhL7wf1710XtWyGuaYdIiyuXGoM3XQdyj50b538pMbT6bD1EYyD5yWNLQ8+ryrXUvxgxtPYtUyAJ2V2bgM2pPG+anu3QM8MDijXSZ+VeUXxyg8CT8MRSr2DMjoPxrlmcR6c4OVVyTTF8Sjw+cl5hYUOwAsY5s0ySh8IMsg3mMtuHLEvEAa4meq8A+Lak6QdFxi6RgRkLuuA6LlhkNp4n5siyxG37j4kuc1ZMSs5V/f+DluwRGvjnoioZcmIWKpaaQ+yZV5p9FIkY+6hKQ1kWsrmlt/yFBLElp8RJhPFX3Bik77cq0VaPXKmWP6d2digA2E/vFU09/CjjxwVMoyMSHK4+IPAi73TygcieQzMmfbtrbAVIWtZFqmanE0EdjAnJSPyuqjdv/nsMQqa5j8+lVo81XxOliXF0D5iu4OZPdwG3gXvQMDewcNbZJ2vk945L1hvs6Ij5C6Ukal0GPWR0cZ2XkGryfCWQsg+kd+28uc2rRSy4hCWJmA/SXMCMuLPoGRhmsNZb1zfyx6S9l7nbkODnuIoOzgiRM1P/wiQLdCGmEzYxVeMPCVYv1d1kQ1+3XTjMHJ2W3fFNW3DdUQBbMDIHAtKjkvdFm3kIYsoncRNY1Y8ngs5U1Ie/h510NCm9wfDgzLTPq26XOknE1TZt5oTAAPZVPOpBpCWvtSLXtof+Oxh3K33BpWonahkO7HDhOIef6Dw5cOf+6ify4lf6OhHybVQ2XVGxu09BUuIYEgtaw7iv9JrfpvdUeGgul9UE/d19lmW+TfPm4tVr/eFz3TG05dJ9tDS/uXxsCmSN5haHX8SzUpjS1Ucf9jfHtG80bY38ouwrRnjk9u1fCgt4AVGXPepcvXM+NeWEZ4pkiim+QGrhUznd/qmTTWsfiEDbQabjxifBGj8ty3Rkt5xDtXgwK7Qm0saOTIEnqcQJkImibJb/5ZgcUFxw2cPqJoTuy4DjqI0yaGbxEfsN/USbr7FpPnepNiR1rMo6+3jrTINi/Z+WOWA3t6Vhmp5Sav/WB0/12RoiHtdn87CVdOBXQt+HA94TlMPiIxOkcJn46Cu29vtvLmjRNVEQKRL+e55gs7kT5YwMN9K/CDN/XzQVfA5ra3pc/5m5tL7KcxfuW/YuyJyEtZrIS2pOwN0TaU6C6Fxqm6130mZNzYOTdJ4lGsYiossOzOSiygm/uORwNsoZ/YcZzVwenx/l6agh5RfOeI3isX1xOHcfCA8xa0mHwAPZXDz8xxVT/8xkn5P7TZ+wNfPe7XHusnz05o0J7wYY+aRTOeE4k5KmH2B573Ftdni408FxEX7sW5SYRrxSMikQ+MSs1x7tUkg0/uVeMLlcCMgvL2+Pm4Z1Sw/4CV3JwqqJfXO6KWQwrFOaLzGIdm+RcvpknQue0r5+9N0ALQZgZXORMSxDZbNZpJAMZ5fRzjwrfPPy0WQ7BL5VmJajSFEwOobCBCIcDP2p8kijOQWJPD4kY+8jB+4Pdpnqkt8GtMe1Vh0e72sZyo7jkKsNqnGFiXmh2ZRZjOPlSpQ+BeVbvvptGHTuTu+VLVn+8/HqDRUtl9i+R/oq2+FMFEhNHQ8/sSSVID+mRWor9kSI1Gucd4Mfnx3Sbt3h6j3sg57/lr/gzqI3OccyPcl6S72TfbyOOjzbljgPm6GDP1tqDgjc65oUyrYOz3Kyqa7VFKW8O0zfpIzP3pgA4OT1/N2qsgpZZ0B3FDQZUDIZUjKnxgkgFihJwUS2h+gb5bdv5QYptsv4pHXKWbgHD94nY3/iJ44cwn4ysv3B7WSX70VK+Vj4nNazyK1Amk/TA9kIV0x0Sdy+YXnfKSUZEVX2P2EfWZnLoJuVtAdmHfKY+Ai/efPVc9jmKxQVkNy1BQT2JXflysS1mSvyYZM8ZlF4DiSQvK9kr7xm93XPO4UbhUu3H9tzhpvdbzgNoG+DjzkorF3WWO4IiC4umztsi7PmIsSNMHHd1+6j+3QrmuHJvXfjZkRD2gUk0tKyfhBXv7SaoZE+wl5h52scabOUo4DRugQqnAnBBsiofl9iVnpJhHwKsdRaoTNzUbLfbHXSw3NkezadbVJ7AoTIDMhKaUkkQ5GSDNTqzVEbF08AgQa3w6E5DmBQmiUTJrNWJHklLE/oliodb1smA1/qc7Z46+ppgvE5a2KIv3emspCvGLrNukaDMdeULBHxAMmYQblQzJMUBL/wJJuI1lxLmGFx+FZK+L5Z/ZDYWGSNWhwTBsg/3LFjqfo4pUBEIb7pEA/pKnVCyLR+U2Bu7E9g80M+QAcZPaUBNVWVi+sWiJj3+kQEkfrWax5qPUQeW6xOdC83j9Sd3Cu/05NOPvrl0UaJLE0GMjINQZizrwsXJ1P1Io6N5mMTcSw0mj1gDUfUWi0U1bQJWO0dAuECjjWIt2bbtXZdrdTZxuWW+vjaOOwyv9BmLteKo5ZKI0pwtBJpYDPNx87h2JxpJdKAApR+wMsv+qp4qSSqKBjvPgk8Gig/tETkOFEaI/cGBA5w9Xw/B4VlpeFLPOt/Yfn9QnQXAoi+RsSzRvpYyGIfn1IJN4vKjk+ZLy8hh5CXcZt9Q0o4bCuOpqCM9Mqh6sdg6xcv+dCqSNgVLKitAQWucPBfXuTDJHzwlkTlmoTXJ+XPSEpPk11nzk7sbVolXdrd6wUftTX8Lrg4btKoB5cnRa/3QjQ+9W5X1ms0A20j7j+XYY3dpAhR3flg2Bzxs4u699+t9RvfCBls7zgvMfG+xjnndReDcd4S4wid8Tef+bKjS+gWAortDceB3qnD6wZ17ymb/cPg7eMrc4ykKm99i4lHdmX5ENzTuxIp7dSAZQxjZGRvX3kzAnUpP5Ve7+omV2d1RObkHIbkrXc8WYhaSM54/L0mfnz9Me6Nd5jt24xhXWc7nkLwIaNlAkLcJe8paf1Zc0oYyAJtdXh8T09kUJC69szkYRSdPFSqAAdf/L135uIsik5NCxKys3mTs5Rvm/Pq1KY3b3Fnb2sQMHPEP4H4PIccBplBbT1knkdO8vU5D3Aup+XqNapkIBhokzx+MyLoPP1jY/GZuokvowNim5u4jE4hLdii0cNwkyMtrbg4Vzsm/NNoustfzpFsnRkdfYfsGNnTMdRRZ0lBdCARwNo4LAm2207LP1qNIzCcGLFzV3BkX29MbGWVzb2pnRsDwy1qdTkMP4LohIMGww4I3ma4QyJi9ha1okX1Q0rv8hznrgtJa8HMUT8d8W8tOQy0Wgr7lcGNbQcJODxbXpL1b2/ftNS3OeBSSWFmJRkLlyiPZGUtDiwo+O2eJTgWwtn5rCujkWnZJEvw/I/fM8sWICpY5sLWtjlE/7/vHfbHnw+YzA+JgIV1xSIQp7F9jaQTf74nN1GpmD/fZAyO3r5bsOjQKok7ef1TOVRlNFbE7a4FbyuOHSeRj7q6TdnWuYBqlZGaVfyvqUTOCaExFh1N8J4HBYS5u01ULtvkcqNsgfA1RgKTEWcSkZh1mX61NyY9m5lJm4/uJmfloYpYF0qIJCIlzVES73T+DB9sDAolYdRBkQIx1pNIKqDLijVYjWq1KHpjDWjAQ+0A/stAfNre5sS0b906OwtDR4pLHgpHo4NXruDzIirs7qoKipVKz3eoYmLGpxGYZOfTM9UaTy97o0FPDVywYMzxoubKlYU+TpBLy8DMy6UBS4iitLie6bsubaeeUzv3RwxyZW1K6JAe/yZ/UXFxWppDOQ92DXViCmXL9cKF6Y7etAV6Q4lK15q55eB2bBT37LkZcwbTi0NkzwVHXj0oGBAofdSmdZEy8HoQTVUlPLwfJ0j57t5fmGFBQFubFz8hi4sQAP2pdwcJN9z/pZOx3CeoWFG/iVSL/0Bg0KPoDIaukIpuQyfGJi3heH+WaSxeDjYRGHPDeXyR/o0H9VeSc6RCyJsn1Nuw6W+IaIQvAs1NA+YSUADS5kKeA7zd2r3qhnBRrRXDE1Gwy7KI3niFjyeRsEkO4seyiDRcBD/KVX3CNUiU+I7OE0fLCGDvd646hlOSqV19gg9RivihwvYG9vxTCJN3mJi0BCRDUUxiOmeCoSg4bhaAmL/abzxFMbbvKbF3fkmQtu/4gSEWQFawpRGY6oCS33Qc7wsMnkadYF5d47eXlJt2F0P+oNLcAIaR7KW5FAtV1dwXHX3Kdcvec9uWN+ZLoGoekEMQhkaC/lQxhUolEZ7Kan6NxeC6Tmye6xJliBA3g7E3s8KrhRmqjjoMvcZmP6M79CfT+K1JefNF1hhbmdjb+wizc7zZZuM0wn5++R74iK2yaEn02mJO8tsHZI9RRaJ2p/Jh1uXv70/vnD76s+kY01qmSUOwqJNzLIYFogdizTNf3mW8DmxyAFJBXWDdA1dqLF42RVHSiMtbc/H4oBrI82wUIGaWx/lB0j7Qt2MYhlkUGF0/FRucqpPE9lIWEuT7t8KJ0DIjFTDqMiO8bkDEzrIlwIIHucAaBm3ZUFKPv4x5cGzckQG4J4rXzBOsWq3wNrOb6fwP1riQxSykBtWx2bVU7wwWy/xzl5r9JBsaL22K865ltfDlzexab2qtqIXOa2LVBroMdnM4r3nv88krV9KzzRDxAaAzdI+xmOhHyNEjAAMKGvwar+wu8PVw1lok/HBxXbG3j4ZUxFK2rl4DrqmAwV2QKSvIi6evXBket3IFL3zFynh6E7s2MHARiVlADSpgmuKy9mTxwpvLkmudnhhl5c0CwYrFfH65qJbqXccWFXpTzexmPmPlSh69hV1ElS+R82KDQW4G0ObOKdi9sRV33GQCwmrQnkXZ6DwHjJEL6nyKPFx8fiX5NtFDkv4z7SQhkZt/7nu/R72LoddG6YryKvhws0TSTBAsXinja7V9PyzlSLq7UHRqEsW3SEmuQGMAekjjT5q/qeYlySUEDQ7kBrFKpHl/WAa2O46FhDZ0zSmeTuJIu+2JWn5CeYvJkaxJHBtL1Aroj6ktu3bu2nXsa6m0256bJ+dV5CPQuEbTD8EV5UWFdkUmE8pPAhmFzI5XbpR2r78y10YU6ED7sd8EJ77IBe5p5hIzSPUA0nevzZh6z84HHI78CQfeYLr89df961c4P2II8sp1+rxcg2Jx9jtEVAoh3Y1f0DB6KwqXqI6U4TjloCA/MXte64PjcjzRJRrZGMANJCcGlrwdeMEj0oAcVBlNoAYo6GVrnN0Ks1sE/Jzs8SkELjP+sGvXD8ZmCBmf1mp1+vI8vU6bMz6NwG8T7U9OfmG1ShMdJZuyd+5UixEBkQIMwAIskIFCZO4h0FxIuAh2aGBIwMmHvyk96RioWzlGhR5kdt+tPRF0yX0exse8MWNzEIhC9liGbz1+0zV8oNAyquFUlpTExa0sDfdxF+P9nCXCAIV2dWzMBlUuhHw/0rNl88ULAvNb4tCB9oEbQ+fePN6+48f2OUBpsxpVY+tDY1asECQkLaoEmvlVQVbUr7LEERJS3yAlH7MaPZSz5sKJQ3tlXnVJJVgu/3Hn+XW68+OSJFOWTK5yGGj+QhqdyPCJcyFR8rPFixBkkVpSDiNHpqy9pidd9ZxgcX3nk/fVtIyM0qawX3CZqdKN+9Ur0uOt1orFCDRitH6U7ztoeXwZkmWAma9uJ1zZ1vMtQECBPbThtRvtldHTdCVRuVEOwFVzYedAocqo3lK6Vds7tkga+5jZI5WsWzcycXLvrfMQ4e1bPtZlRuUkEmMLeRQWjoSLrIuUtM5pKOzKEq17usXNkzjoWt9h6vvehpwdGpWIPaobLDygZHg+8HwmH7xy5UZd7fMTV7fr5DtOnOySCxr37BnW60b27LUJBOK2AY3upkhx69abx7dunTx56DBq3gaD87V1ByHk7PUeof3buxQY09mZvrDEkRdiJCdqYGJiItlKE0aZjBnJfwlVTRCyfz8FOlTXjhOMnMiQrHt2Rg1uYTswvLYdI9cyhy41S3IVxAUB1GVEQzYVrwijE91DfRJcg0pbyvz8jylLYXh6XJszODg7RYdGDHdf69r1nW2ahARutYhKFQqcqVDB8NYtN9cMdBYVWttIvxg37+UrBIbyRIRICrowIpEs7/T03H5g1FqyBt6zLnGvknCg8NlI9rG42P7mYN+CUUwaxkhUX3WEIjPvvoahQwbreRh52vG3jXOw6+07h31o0NNzZEdampG4lBpQTRLEiqUebggSDiGsaMnn8TKFskr7+e2tH4b1lI01gP5EEPL39bZVXzhll2EopMrtHt7KRZyuR4rLkUpo4DprwMDb89JwlnCtA/Ay6kj4ZOv3Nhgd3vH0fdzdhuTkvj4UblapymC0t6+iQqHPLj92wOxcRHJLehCgvGOAsmyXhWP5FQiczakaX49Be/tquGUQlMVZcHSnxuTiWLePKhE5NQqJviXRFi+6ufVBq9mrnkARNHRuO8SV9iir2ARpnmPz5hb2C1Y8lADk8WyTBRzAnDo96CRywoaZnCCNPCmpWkbgmBhLpQGLGfrEiP37JZyATfDgl8kuKoLpk+LI9esiEYpOTGwaePmynR9nZXFWdqhBANGqaUpcnPr+aadBBRHqBwMMFDdpaFjApJvrtIpmYZfHxJw8MDQ8xFQOvRysc9nt5rLr76KOYseH5xbDtWvnD6EUo+rJ1uD7AUGf5RTgFmYVL5L2j2TWjJoeb36bQAQvoX1exIeb9vf839Xt0hGZbGK0sC4ysn88JjQ7K6M38fdeT4+kefMWOgm28RQ/PjpenP4PwEWz29jeGAyXvSd3sFLit3JlqPcTWFeYmKghekM5oAJUFQG1y9zYN8Tq2yR8pEEkkGWAZMRM4TOoywfPQcj+fd9FBvWPx8Ro853r4FOgzcPXK+MuCaftiIsSRw/Uk7fwoYKfcyA4PQdkULH06b2i4vyDuR1Zwvdk7qZr7xh7ZqxTgzqhdwC5LjGpKA4UgWSxm5svKdtc3WOnOoiCjNiCBMav93UP72U1QjulQOVFRgMShDjs+t7MTLsdgb/7T77NZrp5Y6gTmwCACh2rZtJXSRpoVB2LVB9MqyMzM6nKtjY+YzUnJNSx2XXPymeS64N86kjkAqppNd37gQJr3xIb0V16ukf0uIbR5bt6zRIhq01ip1It4sVMRmsbn7l6FWOBE+btHR/+6tUCZjO7kEqtY3MsgbQG7ioGfW3iS5T/K9nFlx0eGjivdqvy3prObd325Q0yeUuzMGHlSqagmV1LpdaJFtP5Law62ush5bWw66i0OmE5n1+W0+DkGj0AwuHqXAG1nsO2OItXr+JQDWKO3SfYzuasJYhaV7N7ifPkqpUtrKhYKPubn3kBdvHtiItec3ydlup3wfy4i9shEre1ctjt7UJhewdT2NbmZ6VXZDMLqN41LIef5Ds435u/ciWfV3aNf5JpCHZX77tuc9Z0xEb2q3c7tyZcvrlazGlvE7HaWkWiZRI7jVZIZlmC5oNz+kgRf8kSoWj1KgFj9WqBYDGngRpUSCqh05MaiVeulP2oKQvl60u8sm0nurt7RtLTskgFVGq9ZCmfvpLdEEQtZJHMVGoh6zoRWaiRNnjRV6/m0VetFgjKyqLjjzznn/sez2uTNlJpFvYSAat1NYOxtp0duX93c2kkTdbSkqBvaaaHNwlrqN617GZefEsLr3QGJOy8/8ov3Z8Voe3rRTEjPUmR6/u0UXp9Rb5CUZHfM4U/MoVievuWcZoJsuik/r6kKKs1v7y3D8WMT2mTjgLP33/IbgHNoPfnzTWtr5HNPjt7UXR6OiVFX5iSryCuCDhwvSZfqV+0yGqNjPxSlQuj0+QB8gCJ9gvROVgh5NflFFFc/nyvxMJlKlULdEJzw49naVqoxUFZ3Mrx8eboiMu0kiFvq53IS539YiGnxI4oyVLbH86b1o4WVI9PYS5yE4PR3t5lyxobUeT9uOq4RmOzaaN6HPkpVmtUkr04P98+t7w608XDSWsR8fhhV8FjeOf3jCveDqGUyGUBzUZxFez95efe1L7+6Jhi28K0vqbokL7+tDQjoyIgw2ZMP15NqXd6L98Tp9xTCL67T2YXBGsqYbhCvTE2xkZaHRCwjGhKS21uCmtC+wOWMW0xMX3NMdFNZalpb6ccX+FB3O7D8HFJtvDC3Tmjs9wFvx2+8tSnXvnOK6h/PCTEUZxRYDQVeC8mWeLS+vuDQ8b7Q4KbbHq/sABcxsMHu3NPqhojBI+ANNVPNVZawl3zs/KK6fzZ8fuVMNRs/GHXl1OzkVo9sV+idkBIknZM8DQi4TKvdfM2w+jdiVc/qJszx9UUASFXYnaUxIQ2Ncdn3RPBSjgLmg8M4MTa1ocQr23vwZix0cWlSTtZ36uzfhb15vcvtrOOqX/oGVvcnN/7BbuWFXbm1+/0jvVKJEeno8XEtTIo8ZV8YI+9jA+Xe5l7mzXNr1o0/YMBdhquWNpGdPZRDdSABUBXCqJ3rwWF8IOvk5cpaJqte3/cvoNEPn9rU/20Ja9t/7NXOq++/uDFHI/bqelabdCxP69em9jBFh8MGck91r042j1GBuRRDct3bf35Fffq8vmbZpXk9uS8ixZ9no//cmrhBQw8a4O4OWRwFvvQis8tglg6UAHk9Ly1te8PrCOi+x6f26QkeaQKI3GBxPv4roPiA90N2+rkaEB0k6nKR5Bz4YVpPQLf95AvNxk/fBiy2GBFVK2cG1FdqpkvSVZn5cgVnp9xcnvJ4WKKMsEye+ThQxldngAeYkHmZda2bR/qalkInKNUVyan0J3itIxMoX3pkkY7inYNX7i4ZavdKr3yUG0dvV7rfQfn5tOWEOzZbV/y8SNT8Dvms4ii5pas4vLmoiKHCVsd0D2LIOefPV7+5PzhyRrzi5AtV8BXSO1bpf3p8tEkLO3zL/AeZGN2WXS0rqiq8tDExUvmmlFbD8wsrP7cxZnjLRhc+/ZpNHftFoVxwFLQutHgChwW2xJIVrJv0+bftImfxijhQPK1x2HYkBTkqbF3uKu2Fvzx4p/SogV3pOIwpWrxIm4iDHWL7GevDZyEoLdgMyzotj95kpOjL8qvaGInJydFBG3sbVpaJeNX5GWa1aaz+0VNtyM+jPXIk7wVbA+e5PXuV4psMkGcu4X1aXIN+WX4Ls6lq3TboL3RyalhQoVK5y33/e6Ar8sJyThR6aUgPgyCAWTCbHR2f1YFqeIDPLBAoz9R4uZmf7zV3ck89DnTkZT7p8+WH43Mv2prnhEnGoce/eDuPmerK7Lzc8VkcW4GpVo6X4DHS5S+LGeCS66imiQbi/eQyBXaR5czL3jgIlnhIaEhr8HRXwHzeK1u0DCyZaYZuOEXcEXTmS+HBiXqTLniWaGUW19PPu9OE+Op+xsbDkrX6Z7O2gPVPSQv0hGSKH5BWcre9/tuFW1J4Ok0oX5JrIGHErGn01S/Nw6LrPrmK7D9gMm4ZeZQvSf/nS5faT2jrVV/8i7cR3pFj2gM/T7s0LmBuQU3Eo4ELc4xL9j9djYlqfQtd+5Pe0Chjb0b73KtOBRU5eSACp+s/R2YJ1r2TPtDzq23lvoVwkh8INGw17RLgZPA+cTZkwpIGRcRpdmypvbFN6Z8EBRCjsK5j7t6rg9mAwWqKJCsvPDh2ymbtV7gHFRc8E6ex2+LqNaBzIF+M64CkkdFzM0/v2eLKrhs8x5k495i++6k1HkdztT0n2wLggIfxgbeujfviGr75XXoHM/HHy0d7cBT+7iajpn8ldFnEDY0nh08b2NAOYlAm8uw3tgyak75uO74ZuwJow18Db5pjGyiUhskqxi8Ff1Uz6fwCug7D60vesru/a/sD+PW112c8/S1i4Hi80vQickYGA/yQQWonO+LBiufiM9e4zvvX/vitZEYjDWlqoHRXV6bsTH9xue5OV2HviATZt3wwazdgUEhSJDznAlmQvJXWQ+VcJCgB0Wnx8vzG+0oVKY6ltNCe8V79S1xb2D1XuL3e7QL+sZQuFytboHR8ank6islRJdAJ18gfE369gizqCCjCBzfR7p67fGGXZCxlCbt1g8NhatcBvav3U6z2oDIHVQDIwRYGmeXE2gXXVdQ0AoGCjkuQFy7D0BZ4iUOKa481DnvVLLB93F+7dnnCGq7fz7g3EkV0ZQ9MzM6mb0xe/K3cm8nT8jJA+PsGtFZw/7pCJH8SsBPuLGaOrh6NViIx6rgDx2k/VMebW2WIjfXJnd8MCWQG17dg/NbeXLtARXK98CGLLVlFZNxOx80CjDSrnbuxSONBr4ZJEx/D286kOwWJY6KbCya55/0e8HnX2aC0eIrzROThfR+Tms5JcgnCo5yU292Id37ilRbU13LHP/yzd6ziRh+GFCRS282Wn5bJsVr1g5sAl52Zm21uRBsfLGIc2p6vI0VjQLw7/ApZXSO36J59PRDEw+lWZyXt050doOOSLzmpCv553skXYa0hv+8wPPUP7kYPihb/Tm3rOv2rw39QVKRCKs6tft1jwcumBwUkF//k+EpirwlwujICOnHfZN2wfzWGfYWhHgwFXyH5REHCvFFZyG0qTkzUxPhcHjDmZFdufORH/qTkuuKDk9h4G2GQ00y0HPhPIoSNFgvc347KsMmDM1PzTcYIyPPnUOgrsIPBxXPijJkUXohiqIFEeui/J1jpK1hInOHuuZ6UD1lIce6zOxLeSosqiMTgefPU38IzR0qT6shw4IRN+jG8Q2y6pXlb88bto9s553b8c+6Do20fnlE5Ocb3GRMb39Fad80iukezS27eOfw5JkDQ/XiKwl0XiWGw0bnv/agHSLhg1iXQwW7T/6PstmpG4uM97VFV/c5d37GjjlKIFNiJRS4PG4GpD4neqLCUMiJSzScP3z46RrS+8LvDhamtzTPcdIQzKdFuTA63HXXsA2GDhj+TXV++xoiew4QAM2t0qgHS4EWKrSeLMa59v9FIpF4G9WCK9fuzDLDBNK6xsb1PaN7zhYSH3mm9DfLZSs3REcNb5dwtpJZRCC3YTbi3P6qcI+URGsv7PspxXPOtgNLT/U6lncO33kyliuhUiVrDyxOWhff1R+B4YswtTyeO/DqZpx8+GAv+AwLtb96vY7hjK+gYqD4SRe8Q5bR0o/ii8Je+W5ZUHC7s9ETYzVevz41aUm4sxHnd4hUX2f6Vo1/srZ2e9c9byzFlPDhX/Bf0ST36PGQoh0QtNX8frjzxumDydFUHYWLUxXrK2cZ8WKolY85DjoQeN+YahRydS21iLCcwXaJGKN9+/ZYaekjvPtmGoWv9wkKsXjbmF4ZmfVRkaB1A/XJNaJtquzZMxEze3sCAh6Cz6DXjqbBQQQdNS6N9xNBLT99d90bce40bSYoGkEnDlIkrO05Ymh+mo7OCbXe/+F9gCd10LQWKBrAsBJodRdmuvxTERVOlt7V0LX/jCgr+xU4CZ/I5WeRzEHUBvFipmD1aj5zFbfTm5pJysqMm3T3olEfwBJ2EGcvsXTxOsx5/6pC/3lLJY1UWiaJtChQ/1gW297Oo7ew62lBRaxrVrL7lDv1gTj2VBnOzcbZsjpO1txCj29h1wXSFjFJVVRvs4hd602tIRfLR8BJYAmN0WhSBVQzi2WhBTWy2RYatZDMNFNFawNqMCEHPYizHrgg1vFgc+PkIS6mP4li9Q12cLhWKnfv893NtAIWqSAgsIaV1RxKjTnk4fonpZtR29razr91T2WtGljCErUFFKLc4aIbk2pec5iZzYm7nQl+hB6iaxmxOoC/w8lvw6l3iZpeB49X1iKXr15N55WxawOoZhazMHD0JCIrJr30feaNo37MdQEOKtXKWSKoDeZWEomLaNQCJnNBoLeZJaqhBtaxWmCMlxfYXEz5Ge/y5lKltkinjbQ3lpWVXJ47gYFzlbty82T8ygqBvKr1BUN2wd0liBIeGspjBeHwn506jSADVwX6IBt5JFnG2F0DkQ6c6S+FHu0Jo8s3U5/sdsUitgeiaRTtaRBYR1F0er02t6pkfZaosJVQ6HSDPxC1po4xkXvNM2G2O0c7Po248ArmRzYqf8HC+7BfTTIZr14RgeRdkrBc4nWKI1V3rM3NkfMWt9iLo0OaS90rl7CEq1czBK1tQuESkZVKK2SSzdTK194es24eY+7YNYTQ1n2eYe/dyPo7bWJRtaSJZsMV0Dq5q/iMZnYNVbEyNvD4U68ZPggeuMI4+Ifk3cUFVWUt4eEbVtB5Lc0KfVlLPK+FVUcNKCAxDeFos4V1gdRqUpZMbiueb76v5IJKrDlhY8puvgYUeRqL6mCo32bqh+AmlaoUgp6PBaS3LzdpahxF7YLPuZIWWF65AMFu5siJx7mvMmrOfZZUvRLrtlPurUSJSwsccrlWC4pqnPf1p9bXR2n7erXanjH7yMb8clV2ylKVsgmGy1TqJgiaC9XrjallThJG2ccpJYAybu3HCjEuoVldLgAFB5wSCLgex/J6uTyHZaFRHQHtQvYStiPYx85hW5zEba1izqrVHFFba2TI3f89bt8tVBz+wh9XKo1Y7OtbwhGX+OCbuFwbDVcilZbSAtolJTScI6BDlCb2ps77yW4XSoqi8G5HPPyXHVgagSuTRugx/hJ1fr42EcVUvuFigLY4sibRwJqzGwdwwUp+GH9jWfSMU0QTzn9eShK3wi96aWdICa1F2sF1diR2EIqZbRv94xoPnXU/nXhNOIKiPaPaxPFprrRQn12+aXdrLrF0+5H/T4ZnJlAA/bQn6zU8uCJH9t0DvSYblJaCLKiG0bmOhC2LesYkX32fVMGXabU7b22NWLjw0pFSHrTpFX1N19/aouunY7E+Pv4YNpRizvD3Xbkinv6pIfBVb19jDE2hJ7TGKsGVNkLMr2zu+t7kqN5eP/r0rQaI5IjM8HNVEMHrDGAtA1aQCXjf/dYjmx2rXMKX55cr9Nocg0Wz4pS5TfkRhzju7bD0QMi2+nDivVTQKhUivkCsjMK7Tl3NCCzy9dp2Tqu97Eq7Q3yxr5cIGoN/O58asUGbWKRLirToc58PbOHdvc+qNIlqQj9dokY2tc1Y/tnEw1rq9kPoKLSSErthJQqlR9bhVCAVI1/ULhf09UeFWC0liWOdnSb1kx9HJx5mqOu2nqk2D9XzA9ra30PEA+baWx4rvIJLHPLM7BILrILV9rIcGe8rdR6ElPxxkL9OzXhu5nyImo8JPmk0vn/GOySTGQ2GCFpK0Mbv5mVSJU0luqj07/evPXVwSBIsauh8/2728O+/VS5VEPK95CXFpaF+0V5t7V6yuTEJFuKCAGoVUZEr/exc5mZrI5fxIDCh7dg++uGe3CSbNZHdQkFfg9POrpm3sR3E8MlJHlG//PaRMQRkIPr7Z4Ih8tnP9ucX26KDV2blR0ElQAe0QE8iSUs2nQyX9jYuj5KBM+UuLn9tkikHOwYXUhJjkkEeK0e6JCYKp17e2WA4z7ls5hn2MPfZxhFkLgyjfaVMDTUcZC0Eei4pu7V1zSCnq1YczhPpI5z9j75mZo3dgbanwJWEOeFO8EZ1HgznqcXlEPI6QbdcJXrxYeiWCaP4o1ZS0tVQtbTRjqLTSs30iuL/CX/cimL+jz9weHYUVCE6ncGfSLyL/NjJxNSIbr1Aba0z499c2fRPbLCKuILbdrhxbXmkdMUJZdv5CyzzdUJj7vIrgz/fRnSJ0gj1y3P5fko6Eb44/fbqkfvtpzLkuv0Xvbzn+pNUUGPXWSoB5pI8ZOv6dv5uR9GR0aQ8ceLmsHjFzdmqR/QJ5rdhmZbfBd8OgR0w9LJoGwzTi5tFg8FBJZ6pPtrkAAsa29sTyUKUc2F09PDHjNuTs5lmT8/Pihf5UD0xgdAr2eCCtKkgM0IRGwoT9jwYFMyb6FGSazKRCxbrC17NxB0ZVsq3Zfpvah+wkNVj31bYBXAr0nhA/K4UadXPGuRabYmViLEJwrI66sPKtroa/y8QzmlojFdaQOH01/CmA3keUc4x2vP7D1zNgZ3a0rBAGx2b7JW2pmbPK243s7C6ptD17oGo0UZthN2+8sclYmMThHBx+IVP8W4lpw+cs/0JzmOfDP+9uDA4xOHIJOMjnfyFlbje3iQKInRHMBcunjDgzXDdw5k64mhhUVhcryrFzyndj00Ko0biIAcGyuFG9B3cus0qeD+YIYtMIDyAMSXjo+oNXyj+5sBJsV4rsmwMqFiTmyQVpWdW+++p+XLKTrSVxiKqUggV1hRcXvrBeYTJmBwbslp/ZZju3LaZeGAXurnBevv2ri1nwVJoqd3xl3fyc33nGxmDBQai3EPLi5vUGl1jzyyMqgKEYQKx+vx+avYtvfUxV0DwhjQaoACa2M6ag4v8Uc6ZqtyhbbS6X5hj63gZ9Ae1RSrbWFKOzZqbp9BrSZzxKcLGdpa6r4+oqd8+fMl690iPCYK5G5n6hIn9L//kEMZzveQnRaJ3eAV+6zRzasu55eud2sFP0Ca2UoUWH3l1JTjd0NhEjdjZVIJitbvOnBGLBro3P5JtKbr5/t2hCQT+9tMVQNYXM8p2/xFcjJ23tK8XA5UpVQ4I6tQVdkHQ9kLvHZ1qFTDFrPkIg2bT5bDQnCUGbX2kDpYp/03g39L1Z2dmLkhd0VLv1tCvzoeRB4SiQRUbu0YB2khEwADXWh9S1kQAbUyUmlX+wHXNQTJRSIBkURIe3SxKiuho528jEUCSHmiJMLsd0H4MCPASERkFMQUMsNnkEyVdH97Bw5wsMzVniRpcqp6eujrq7nlo4hj1THfP3pnuEYznwUNvn03qhyDesbYWeYQZ9u4dQ6Ampkf3r2Njg4OEDn7GQx1DTgDkXOLhxrxyFMoR74qOKnUsCHTMJMSJoi8PgNafBj5OkYLzV398I2X1T2IJqid1QZJQcVBdt6j3FBwffOQUKhJtxSVtoXC2LfMZmpHhrNYdEDw6O7N28dFLh85Rs5UypL/zLnMr0JzjOI9MNlz8H6N6QWhoX29F/mAdDot2GNa2RwSFZaTi8raWFuclHgO26VkEvXhxZnM380MtZ3/HIGDfYIZ7YAAgMoivN4ZaX4QU3+/NzTVac/Pq61GoTK3eQNb2LM2PZq2SEgipnF+ki9Ta7Usq5fwcypemy/5uhAp2YmwCSCHCZB3D+/I2QmFaC9+bklEICQRofaG8epNHIpmGxwcRxdu0ET1NudqeHhQd7cnNtZqWVMnA3i0wWntcDaKfPBwneJ3veKwgGhpSm7IyA3Q5S5KSlzdcOLxl83OdsY15yJXMKxSKLV6+cb+CK4wrbUSyPw2l7pjQ9jv7pbGvhG68QvF1dQqk0YQI820RyZk6MHDxYkd9aWlPU3RM5eqEhNVVsTHHvh5L/rC1uPHH6xZjNx9cRtofGxyPa8x2rHfIhtLqOeHLSplmGrVWWMZF+uHcQ576zznD8sKJHVvWjvZc+/HgQRbzUPpfARmmJyrju/dd3WfOThz+34WfpsenZ7mSnQG63UtlELP9A2PBp8Ql2cyW+LyFqEZBU2PmTI9TPa8SCwc1GhTeXjTcsu01VDM48E0CFpRLV/RGu7IKG1G4Im95g111gPGmPqHzHgFFTItbQgNj6vk9ozVt9HZgfFQEQzniNJY9KrLEkZzc1BsT2mjNKCi2R4c4HNEx30gqYGzf+rQ0R29YbG+vLN1ojZf1HYuRn7BCsxdavkkenf6aafYOWERiLqSOrRg4vxhERZswnvTszxxRQet7Q0L6+2JD+/viYlesCA1dtSo+LtcRX9bCZ6z9u8UiZwt7sSAuyWQsUQ35g33Iw0H+TTIydTgmenGLPtB5fHozAlfkIVCX4Uj9iOBV8SeWY3o6mLZsW7innG7aMrxj20ZC+eB7GDUEeYUt3L1zASHc0aOVoCzd8Jzcnj+zYDhXnF0CkpLOf/jOMU93RmU0Zq7hI/RNCZE68d8BNI5AVFIhVU/WZnaUo3jUYSqeK9VklX18SOow7SwecobTg3SuP04oxhrfU7oyCohXpjEw66Itx4kHAu5leW50Rg8dfPLj7QsovF1pGIGQnt5t8t/UpvUERkt5YxeKftbM6e5u6HrVZTOelsttjxC4KmLpMvGyJeUB3j1NSyqfP7d315h3nHMa0OI+hH3XxQ9JT6wywnLnhKdftvj5NvVotV/v2rXL1jg2NjiIQCMW/XmS6Pr17q69MxOHIOekTurb3+a/Pi0yDQ/v44usqfSk7vnldUWenohZmqvCJWiWxMYYLdPrwT5YZ95h0mywd1O9P2/p9rM17f7+5bN9YxkzbGtAgRv5z4WeBgzPtd5kX3PabjUR8X/X7n389/NrxmNb6z4qtviDqBW/HU3ddPxaRBSZpyZF2gvWgISg66WrE6xdntT7h5AfHRsWRPkuMlm53JsnvUjN4mHGbcu/CHz+1qlrZc3Nu0fcvF3sKLI/gWcjsaU8QjN3WVmTH6rxKfs8s9U4BSOZ5lnbaSK/bYbDtKVE/EsDuVj6w8IHUSDY1TWHrsPqUPEeMq4rypeShBcsTIPy/ArwL/bJSQSm7o/WpHlpN97auWMRlYTdBSD+zAmXTuks49oTQD31XHH5CvFG0WK2pxdGlqvBKiA1Ls473mPNnBR3lSiK4eGloRMyQcwNEE97WvpFgnGYQ71/CISN6Oh8w+g9CBkwoE4IBu41fe5WVlmB8aP5nL4RQIKDJctCfKeVULFtFkYmLxaDB/sA1BgT5iqXLRMrXv+Wp8nL5f25PWHvcQjXiMHtCtFHK4gkIRgLVxGaqli2tK1pd6b+9cFtunDRIsckVfzOAof1/zkYymKbQakk2u4R5s5VELrcj4iUCmLPf8r4mZ5R4tQ0Bu3rXTC/UJ+Ssv5Pr9fjKKa3t7KyrxeFS1U/tPCuDIV/SyQcueOO3fvfJYVKZW0U9c4elsFOjww6XVSko3f+/DxcZjHLndO322D7KiuNzKmRLvdhAA95jBhytbvEudCOhfi+K0umzQLHp6u5OVdzm+F1c3fUX97xrcDGnPrvUxdAEiMG6+pZdfTuP/6zM5QqVYNNyeXOOHXOWz9eyc2CoNIASQshIT9l/ZTrUVUpjPb2LeOWQnCWZ9X4tM+rU/SwHrnMkC7c4Ta0XSpBQMN/R4wiA5ExpdQA6x51lKZMrZ7nmZnVEhva1ZiTAyNTDSf66LVZufUvd/3Dhr5tvL3pYkXFmZn3BUMYrqKIQcUES5ZUzh8bMx5lbfjsu+SbSD7uLE3KwWGxaPmNBeN6AHizukKKyj/XFb/P3Hfn3oJNA3E4+fc1vt4FPw3tR+AX3gR0O3I2dnSotyg6yIF/ubxrA4kSPgE7rQiZ1+3IymZT5sLIrG0lChrZ4trjQeBsYbMw+icZ/ZZm51T93bZt18zfTnSkF09QQna3N9q3bp1UzLHFe2iePzONoVC+eo2SWstp4RpdFPTwhTrvPHzk6lXh8SUlBYsMRi1F+/PvBgS9cHFmpvtopBITACmKp09qq+SEMm51SYmQPZCrCgb5fuEQmOencadXVbCLnDn9K6o8syC4PEK6GJZr84YVKlXDMKPhIIjYYznRSeiXiLMhKIe7zN4YHL1qmVDYkVcBp8ApZXmSJpqPld2cmiaHyyXm0R4U3mm3/U5SNtrsxaPTE5OHR0/N3Nt2G/TYxmG41Kgqg+Ay49ehMWVlAkFZS+4cD7FPODrXR+LBbRgvwnq3tKTF7hSXwugqNWG5ZQfEuv60mAACL6p9umrkvKRMoIHe0F/AL5iCVGAAKRAJuN0iMnuqKvtSgWwP45bPLcYeWRroq1gEvkfpzMSkbRfKvYNKisvFeaUtC4NOuG/7SyTeUigLd0LKm/vsk6FxwXNwqYf3f4gaS4yueHDAB4JWZT/j0uaqyyojxLoO791n9ZYxJql3rDTL+aVWoc/Lk8uWrFAyvsg+kDOwSbqVbGmT8CUR+kic++1ND1jPlv8FwdbXbxLhPXmPGPWWwEDr4UlFBLvvv4MJZ2zWq2jnbcaU+uNT0aO/b9pDuI3dg4Pr+SSx89RYoe6mrbim7Ra+S6i/2jW8ZYtN6NGtmDPniNIBQSWiI9+bSuai0f4w1G/SrIThFMlBv/u5Tq9QZPKwhrX2qVa7/ljK0d9JJ5KbrVnFH4M6UMCRZGyR7C86A6MXLq5dx3G8VayPS21uTqRlhm7/ziubFtG/IibEavzK56dNRRMQdKOu4zmDiFk7cHbtsByu525U2vbJdXYKQl21omfOYJ8xUfTDEHR4WCx6emNilI7tGCy0ybdugZ0od9erUMzUnfGW8DmmzcXicggzPY3CpvB4m2aod/ueIef29lMrefFlLTJ+lmMDVa98PfjiKUXy2bQuM3Wh/NWxRGLHAVbOjWpju6rmxlmYXGw/c31iFANfsttfCccWLHCU8PnVESoXkbRCJrM3JkVNrdckPr0xMYFAZ+qwfwu27yjzyit9+u7FcnLNgxMyzHEMRae3OXJy9HqtdteX0D5zJxlt75iaNtq3VlUudrMpN2ZPLzRvYU4FWqNRt8AQyc6H4U79LPp2ZMfVTE1dhMH7QuvtpNukQ0MLIqvfrVifMT86lirKsgC/gk1rBkhcGIAMXozWK72t2vz/75i1Na2FxGPfMTcfzAOyaLF/aK9ZLuO/ggjEUKBMAyo/orIt0fq/wTJrocub915YCJTx0XHSdW3EcxPETTsMnoR85DfLx+0O++lTK+GFC1j4/fO2bSEMvE/rlWqFCUh3aoEpAPq64DbeJXn9eGBACCXY2W10udqWWwO6tl0CG2pkGa9ew4z6EdbAd0nsdnPGkUODJA9Sv3ou0I/B5axYt3nHduTdy3nUORj3+Qr5q1OiArBZtFkb5tTkJ4ewnuu5vwuzveOZLMxC39hn/fTt/L0bRbvFlOCF3wk1twPRp8wML/s3rqBxpgtZA+3dy+9jLfSIeZ8I8iI09fnat6/cFfR/D/pmHCyxCDgnv39UALqkITnT0Ibs4aq4aTJ8BOAP+CZh9ILg/oHeQ+htEjDmgKDhDNgxmpuB+bE/mdtJjDGE03+w+oZ//xXQfIx+FNCjWPlbaL/hPNwBo49hF3jg0jPwPQXtFcyM8M0fnLOXX17xzSp+6eWS71Hyioe/uHs2n+QhFx/m256Cz0v4/MY1D/jlHy55zSuW+Vuy+ccH4PIrt3wD7U5ofoLmFiQnkLqBS/fhJh0Da4HhDuhZb1dwgJ9X83/6x5dfnnDJr1wrw44aJ99hZR9GKWBujmHVBbBzzZwcx8wbzEQCbmIAwwVMF3BcMMcjdN9iuXXyR4G8xslKW1V3r+sR3I/8jm9YQFr27ZZi5vAWDcqn/40K3M6aW2/gUhpwx5kP+JTrl+ysOZYmHTIEjMW4+/LcmkII3E9gTggE4cOboKj4BMONlmB5MWXgpauwNIUWuBi6I0Rg7u4ShMhLguLFn2D4JJVghaZ4frzPc9N1emttqY1usX7pZvkzerOoEKW19wnrRgzjHXcmH3onv4GvTG0Y1yUiTE7/LwEbeR5zL/MDfPiG3fqzuL7BZit10PXG15rr6ie+9BeY2YRKa9U8oGdVq5QNnSXKRhGpGnxEnfq9CDPdbV+sQUX72hwq5dVY6s7ChtELwzMPX0tn9EHdhHU+e5EqdEmyUe/xEKDcGqvHeYs0KpWIZg2gR1kVhXEJ2FD86nUKW86oSnR82KAnrCVSSmQlQcuF+oo2GVXKEaIsK0VF5bNQpM+gGov2sfIahSrzwJj4l/jjCRsHV4BAQYKFCBVmnnA8/EpASERMQipCpCjRYsRSUlHTSKSVJFmKVGnSZchs0NEzMDLJki1Hrjz5gOdDhVTaMC3bcT0fhGAExXCCpGiG5XhBlGRF1XTDtFhtdofT5fZ4ffVXfaDpHjGzeLpaE/XI0zUqUqVAQi3bcVl85dAVnOJtDCLZQSMvAUuzR+cnlwjjO28v3Tnnwj8Jmpa6HHUobqKvAQAA) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-/* Layout: a long-form journal feature. A narrow reading column for argument, wide figure plates
-   (numbered like a paper's figures) that break out of it, and one interactive "operating point" moment. */
+/* =====================================================================
+   TOKENS: every color, size, space, radius and duration lives here.
+   Components below use only these custom properties.
+   Light (ivory canvas) is the base; [data-theme="dark"] swaps the canvas
+   and ink. The animated figures in media/ are rendered from the same
+   values (animations/style.py).
+   ===================================================================== */
 :root {
-  --paper: #F3F4F0;      /* page: cool, faintly green off-white */
-  --plate: #E9ECE6;      /* figure plates; equals the animation background */
-  --surface: #F9FAF7;    /* cards inside plates */
-  --band: #FFFFFF;       /* alternate section band */
-  --faint: #D6DBD3;
-  --ink: #121A21;        /* blue-black */
-  --ink-soft: #2B343C;
-  --muted: #5D6871;
-  --rule: #CDD2CA;
-  --accent: #B3262E;     /* arterial red: used for the committee's disagreements and AI marks */
-  --amber: #B87806;      /* uncertainty, everywhere on the page */
-  --amber-text: #8A5A00;
-  --on-ink: #F3F4F0;
+  color-scheme: light;
+  /* color: warm monochrome, ivory is the only accent */
+  --bg: #fafaf9;
+  --surface: #f2f1ee;               /* figure plates, cards, closing band; equals the figures' background */
+  --surface-raised: #ebe9e5;
+  --ink-strong: #0f0e0d;            /* headlines, primary button fill */
+  --ink: #0f0e0d;                   /* body text */
+  --ink-2: rgba(15, 14, 13, .74);   /* supporting copy, nav */
+  --ink-3: rgba(15, 14, 13, .60);   /* captions, metadata, footer */
+  --ink-4: rgba(15, 14, 13, .42);   /* disabled only */
+  --line-subtle: rgba(15, 14, 13, .08);
+  --line: rgba(15, 14, 13, .14);
+  --line-strong: rgba(15, 14, 13, .30);
+  --on-strong: #fafaf9;             /* label on a --ink-strong fill */
+  --primary-hover: #000000;
+  --fill-hover: rgba(15, 14, 13, .06);
+  --focus: 0 0 0 2px rgba(15, 14, 13, .45);
+  /* data only (charts and figures): muted, warm */
+  --signal-ai: #a4473f;             /* AI marks */
+  --signal-review: #a87a26;         /* physician review, uncertainty */
+  --logo-filter: grayscale(1) brightness(0);
+  --logo-opacity: .62;
 
-  --f-display: "Serif de Muestra", "Newsreader", Georgia, "Times New Roman", serif; /* the supplied face; Newsreader only fills glyphs it lacks (%, ·, –, κ) */
-  --f-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; /* small labels: sans, no monospace */
+  /* type */
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --t-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);       /* 96px desktop, ~46px at 390 */
+  --t-hero-sentence: clamp(2.25rem, 1rem + 5.4vw, 6rem); /* hero rotator sentence: 96px desktop, ~37px at 390 */
+  --t-h2: clamp(2rem, 1.4rem + 2.2vw, 3rem);            /* 48 / 32 */
+  --t-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);            /* 32 / 24 */
+  --t-h4: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);        /* 24 / 20 */
+  --t-stat: clamp(2.75rem, 1.8rem + 3.4vw, 4.5rem);     /* large numbers */
+  --t-quote: clamp(1.375rem, 1.1rem + .9vw, 1.75rem);   /* 28 */
+  --t-eyebrow: .8125rem;  /* 13 */
+  --t-body-l: 1.125rem;   /* 18 */
+  --t-body: 1rem;         /* 16 */
+  --t-small: .875rem;     /* 14 */
+  --t-caption: .75rem;    /* 12 */
+  --t-ui: .9375rem;       /* 15: buttons, nav */
+  --lh-tight: 1;
+  --lh-head: 1.1;
+  --lh-body: 1.6;
 
-  /* spacing system */
-  --sp-section: clamp(4.5rem, 9vw, 7.5rem);
-  --sp-block: clamp(3rem, 6vw, 4.5rem);
-  --sp-gap: clamp(1.4rem, 2.5vw, 1.75rem);
-  --sp-fig: clamp(2rem, 4.5vw, 3rem);
-  --col: 41rem;
-  --wide: 76rem;
-  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0F1418; --plate: #151B20; --surface: #1B2328; --band: #1A2126; --faint: #28323A;
-    --ink: #E6EAE5; --ink-soft: #C9D0CB; --muted: #93A0A8; --rule: #2B353C;
-    --accent: #EE5A5F; --amber: #E3A63B; --amber-text: #E8B65A; --on-ink: #0F1418;
-    color-scheme: dark;
-  }
+  /* space: 4px base */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section: clamp(64px, 4rem + 6vw, 160px);
+  --block: clamp(48px, 2rem + 4vw, 96px);
+  --page: 1280px;
+  --prose: 720px;
+  --gutter: clamp(24px, 5vw, 64px);
+  --gutter-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --header: 64px;
+
+  /* shape */
+  --r-chip: 2px;
+  --r-btn: 4px;
+  --r-card: 8px;
+  --r-media: 8px;
+
+  /* motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --d-fast: 150ms;
+  --d-base: 240ms;
+  --d-slow: 320ms;
+  --rise: 16px;
 }
 :root[data-theme="dark"] {
-  --paper: #0F1418; --plate: #151B20; --surface: #1B2328; --band: #1A2126; --faint: #28323A;
-  --ink: #E6EAE5; --ink-soft: #C9D0CB; --muted: #93A0A8; --rule: #2B353C;
-  --accent: #EE5A5F; --amber: #E3A63B; --amber-text: #E8B65A; --on-ink: #0F1418;
   color-scheme: dark;
+  --bg: #0f0e0d;
+  --surface: #1a1918;
+  --surface-raised: #242220;
+  --ink-strong: #fafaf9;
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, .72);
+  --ink-3: rgba(255, 255, 255, .56);
+  --ink-4: rgba(255, 255, 255, .40);
+  --line-subtle: rgba(255, 255, 255, .06);
+  --line: rgba(255, 255, 255, .12);
+  --line-strong: rgba(255, 255, 255, .24);
+  --on-strong: #0f0e0d;
+  --primary-hover: #ffffff;
+  --fill-hover: rgba(255, 255, 255, .08);
+  --focus: 0 0 0 2px rgba(250, 250, 249, .4);
+  --signal-ai: #e0a3a3;
+  --signal-review: #d8be93;
+  --logo-filter: grayscale(1) brightness(0) invert(1);
+  --logo-opacity: .64;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --rise: 0px; --d-base: 120ms; --d-slow: 160ms; }
 }
 
-* { box-sizing: border-box; }
-html { font-synthesis: none; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+/* ===================== base ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-synthesis: none; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + var(--s-4)); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  background: var(--paper); color: var(--ink-soft);
-  font: 400 1.0625rem/1.62 var(--f-body);
+  margin: 0; background: var(--bg); color: var(--ink-2);
+  font: 400 var(--t-body)/var(--lh-body) var(--f-sans);
+  font-feature-settings: "liga", "kern";
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  transition: background-color var(--d-fast) var(--ease), color var(--d-fast) var(--ease);
 }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
-a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
-a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-::selection { background: color-mix(in srgb, var(--amber) 35%, transparent); }
+img, video, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+p, h1, h2, h3, h4, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: color var(--d-fast) var(--ease), text-decoration-color var(--d-fast) var(--ease); }
+a:hover { color: var(--ink-strong); text-decoration-color: currentColor; }
+:focus { outline: none; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-chip); }
+::selection { background: var(--line-strong); }
+strong { font-weight: 500; color: var(--ink); }
 
+.skip { position: absolute; left: var(--s-4); top: -100px; z-index: 50; background: var(--ink-strong); color: var(--on-strong); padding: var(--s-2) var(--s-4); border-radius: var(--r-btn); font: 500 var(--t-ui)/1 var(--f-sans); text-decoration: none; }
+.skip:focus { top: var(--s-4); }
+
+/* ===================== layout ===================== */
 .wrap { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
-.wide { max-width: var(--wide); margin-inline: auto; }
-.col { max-width: var(--col); margin-inline: auto; }
-
-/* ---------- type ---------- */
-.mono-label { font: 500 0.75rem/1.3 var(--f-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-h1, h2, h3 { font-family: var(--f-display); color: var(--ink); font-weight: 400; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.9rem, 8.2vw, 7.25rem); line-height: 0.98; letter-spacing: -0.012em; font-variation-settings: "opsz" 72; }
-h1 { font-family: "Newsreader", Georgia, "Times New Roman", serif; }
-h1 em { font-style: italic; color: var(--accent); }
-h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.04; letter-spacing: -0.018em; font-variation-settings: "opsz" 60; }
-h2 em { font-style: normal; color: var(--accent); }
-h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.15; letter-spacing: -0.01em; font-weight: 500; }
-p { margin: 0; }
-.prose { display: grid; gap: 1.1em; }
+.page { max-width: var(--page); margin-inline: auto; }
+.prose { max-width: var(--prose); display: grid; gap: var(--s-5); }
 .prose p { text-wrap: pretty; }
-.lede { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.5; color: var(--ink-soft); }
-.num { font-family: var(--f-display); font-variant-numeric: lining-nums tabular-nums; }
-.kappa { font-family: var(--f-display); font-style: italic; }
+section.band { padding-block: var(--section); border-top: 1px solid var(--line-subtle); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); }
 
-/* ---------- masthead ---------- */
-.mast { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
-.mast .wide { display: flex; align-items: center; gap: 1.5rem; height: 60px; }
-.brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--ink); }
-.brand svg { width: 30px; height: 20px; flex: none; }
-.brand b { font: 400 1.45rem/1 var(--f-display); letter-spacing: 0; }
-.mast nav { display: flex; gap: 1.4rem; margin-left: auto; }
-.mast nav a { font: 500 0.875rem/1 var(--f-body); text-decoration: none; color: var(--muted); }
-.mast nav a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 0.5rem; font: 500 0.9rem/1 var(--f-body); padding: 0.72rem 1.05rem; border-radius: 999px; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; transition: background .15s, color .15s; white-space: nowrap; }
-.btn:hover { background: var(--ink); color: var(--on-ink); }
-.btn.solid { background: var(--ink); color: var(--on-ink); }
-.btn.solid:hover { background: transparent; color: var(--ink); }
-.mast .btn { padding: 0.55rem 0.9rem; font-size: 0.85rem; }
-.mast-actions { display: flex; align-items: center; gap: 0.55rem; }
-.theme-toggle .sun, :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+/* ===================== type ===================== */
+h1, h2, h3, h4 { font-family: var(--f-serif); font-weight: 400; color: var(--ink-strong); text-wrap: balance; }
+.display { font-size: var(--t-hero); line-height: 1; letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
+h2 { font-size: var(--t-h2); line-height: var(--lh-head); letter-spacing: -0.012em; font-variation-settings: "opsz" 60; }
+h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.008em; font-weight: 500; font-variation-settings: "opsz" 36; }
+h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: -0.004em; font-weight: 500; font-variation-settings: "opsz" 24; }
+.eyebrow { font: 500 var(--t-eyebrow)/1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.lede { font-size: var(--t-body-l); line-height: var(--lh-body); color: var(--ink-2); max-width: 40rem; }
+.small { font-size: var(--t-small); line-height: 1.5; }
+.caption { font: 500 var(--t-caption)/1.4 var(--f-sans); letter-spacing: .02em; color: var(--ink-3); }
+.num { font-family: var(--f-serif); font-variant-numeric: lining-nums tabular-nums; font-variation-settings: "opsz" 72; }
+.kappa { font-family: var(--f-serif); font-style: italic; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums slashed-zero; }
+
+.head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); max-width: 52rem; }
+.head .lede { margin-top: var(--s-1); }
+
+/* ===================== buttons and links ===================== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); padding: 10px 18px; border-radius: var(--r-btn); border: 1px solid transparent; font: 500 var(--t-ui)/1.4 var(--f-sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--d-base) var(--ease), border-color var(--d-base) var(--ease), color var(--d-base) var(--ease); }
+.btn-primary { background: var(--ink-strong); color: var(--on-strong); }
+.btn-primary:hover { background: var(--primary-hover); color: var(--on-strong); }
+.btn-secondary { background: transparent; color: var(--ink-strong); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--fill-hover); color: var(--ink-strong); }
+.link { display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ink-2); font: 500 var(--t-ui)/1.4 var(--f-sans); text-decoration: none; }
+.link::after { content: "→"; transition: transform var(--d-base) var(--ease); }
+.link:hover { color: var(--ink-strong); }
+.link:hover::after { transform: translateX(3px); }
+.link.ext::after { content: "↗"; }
+.icon-btn { width: 36px; height: 36px; flex: none; display: grid; place-items: center; padding: 0; border-radius: var(--r-btn); border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; transition: background-color var(--d-base) var(--ease), border-color var(--d-base) var(--ease), color var(--d-base) var(--ease); }
+.icon-btn:hover { background: var(--fill-hover); border-color: var(--line-strong); color: var(--ink-strong); }
+.icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn svg .fill { fill: currentColor; stroke: none; }
+
+/* ===================== header ===================== */
+.site-header { position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top, 0px); background: transparent; border-bottom: 1px solid transparent; transition: background-color var(--d-base) var(--ease), border-color var(--d-base) var(--ease); }
+.site-header.is-solid, .menu-open .site-header { background: var(--bg); border-bottom-color: var(--line-subtle); }
+.site-header .page { height: var(--header); display: flex; align-items: center; gap: var(--s-6); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-strong); text-decoration: none; }
+.brand svg { width: 30px; height: 20px; }
+.brand svg .lens { fill: var(--ink-3); }
+.brand b { font: 400 1.5rem/1 var(--f-serif); letter-spacing: -0.01em; font-variation-settings: "opsz" 36; }
+.nav { display: flex; gap: var(--s-1); margin-left: auto; }
+.nav a { padding: var(--s-2) var(--s-3); font: 500 var(--t-ui)/1 var(--f-sans); color: var(--ink-2); text-decoration: none; border-radius: var(--r-btn); }
+.nav a:hover { color: var(--ink-strong); }
+.header-actions { display: flex; align-items: center; gap: var(--s-3); }
+.theme-toggle .sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .theme-toggle .moon { display: none; }
-  :root:not([data-theme]) .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+.menu-btn { display: none; }
+.menu { position: fixed; inset: calc(var(--header) + env(safe-area-inset-top, 0px)) 0 0 0; z-index: 29; background: var(--bg); padding: var(--s-6) var(--gutter-r) calc(var(--s-6) + env(safe-area-inset-bottom, 0px)) var(--gutter-l); display: flex; flex-direction: column; justify-content: space-between; }
+.menu nav { display: grid; }
+.menu nav a { padding: var(--s-4) 0; border-bottom: 1px solid var(--line-subtle); font: 400 1.25rem/1.3 var(--f-sans); color: var(--ink-strong); text-decoration: none; }
+.menu .btn { width: 100%; }
+@media (max-width: 1024px) {
+  .nav, .header-actions .btn { display: none; }
+  .header-actions { margin-left: auto; }
+  .menu-btn { display: grid; }
 }
-@media (max-width: 860px) { .mast nav { display: none; } .mast-actions { margin-left: auto; } }
+@media (min-width: 1025px) { .menu { display: none !important; } }
+.menu-btn .x { display: none; }
+.menu-open .menu-btn .x { display: block; }
+.menu-open .menu-btn .bars { display: none; }
+.menu-open { overflow: hidden; }
 
-/* ---------- hero ---------- */
-.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) var(--sp-section); min-height: calc(100svh - 61px); }
-.hero .fig-block { margin-bottom: 0; }
-/* hero art: a stack of dossiers behind the headline, top right */
-.hero { position: relative; overflow-x: clip; }
-.hero > .wide { position: relative; z-index: 1; }
-.hero-art { position: absolute; z-index: 0; pointer-events: none; top: 18px; right: -128px; width: 420px; aspect-ratio: 420 / 520;
-  -webkit-mask-image: linear-gradient(to right, transparent 6%, #000 52%), linear-gradient(200deg, #000 40%, transparent 78%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 6%, #000 52%), linear-gradient(200deg, #000 40%, transparent 78%); mask-composite: intersect; }
-.hero-art svg { display: block; width: 100%; height: 100%; }
-/* scroll: each sheet layer is its own GPU layer, moved by transform only (no repaint); JS sets the transforms */
-.hero-art .ha-defs { position: absolute; width: 0; height: 0; }
-.hero-art .ha-layer { position: absolute; inset: 0; overflow: hidden; transform-origin: 33.33% 23.08%; will-change: transform; backface-visibility: hidden; }
-.hero-art { transform-origin: 60% 30%; will-change: transform; }
-@media (min-width: 761px) { .hero-art { width: min(44vw, 620px); right: max(-200px, -12vw); top: -40px; -webkit-mask-image: linear-gradient(to right, transparent 6%, #000 52%), linear-gradient(205deg, #000 36%, transparent 70%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 6%, #000 52%), linear-gradient(205deg, #000 36%, transparent 70%); mask-composite: intersect; } }
-.hero-art { --sheet-1: #FBF8F0; --sheet-2: #F3EDDF; --sheet-3: #EEE6D4; --sheet-edge: #DDD3BE; --sheet-lit: #FFFDF8;
-  --tab: #E7CF97; --tab-edge: #D2B677; --grid: #C9CEC4; --grid-major: #B6BDB2; --trace: #3A434B; --sheet-shadow: rgba(60, 48, 20, 0.16); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-art { --sheet-1: #1D2429; --sheet-2: #1A2126; --sheet-3: #171E22; --sheet-edge: #2C363D; --sheet-lit: #222A30;
-    --tab: #5E4B26; --tab-edge: #77612F; --grid: #2E383F; --grid-major: #3A464E; --trace: #A9B4BA; --sheet-shadow: rgba(0, 0, 0, 0.45); }
-}
-:root[data-theme="dark"] .hero-art { --sheet-1: #1D2429; --sheet-2: #1A2126; --sheet-3: #171E22; --sheet-edge: #2C363D; --sheet-lit: #222A30;
-  --tab: #5E4B26; --tab-edge: #77612F; --grid: #2E383F; --grid-major: #3A464E; --trace: #A9B4BA; --sheet-shadow: rgba(0, 0, 0, 0.45); }
-.hero-art .s1 { fill: url(#ha-lit); stroke: var(--sheet-edge); }
-.hero-art .s2 { fill: var(--sheet-2); stroke: var(--sheet-edge); }
-.hero-art .s3 { fill: var(--sheet-3); stroke: var(--sheet-edge); }
-.hero-art .tab { fill: var(--tab); stroke: var(--tab-edge); }
-.hero-art .folder { fill: var(--sheet-2); stroke: var(--sheet-edge); }
-.hero-art .g-min { stroke: var(--grid); stroke-width: 0.4; opacity: 0.5; }
-.hero-art .g-maj { stroke: var(--grid-major); stroke-width: 0.6; opacity: 0.6; }
-.hero-art .ecg { fill: none; stroke: var(--trace); stroke-width: 1; opacity: 0.55; stroke-linejoin: round; stroke-linecap: round; }
-.hero-art .sh { flood-color: var(--sheet-shadow); }
+/* ===================== hero ===================== */
+.hero { padding-top: clamp(var(--s-8), 4rem + 5vw, 160px); padding-bottom: var(--section); }
+.hero .eyebrow { margin-bottom: var(--s-5); }
+/* Hero sentence and rotating word: kept from main at the owner's request (letters roll through a soft
+   top/bottom mask; the width eases on the same curve so the comma glides). Restyled to the tokens only. */
 .hero-title { text-wrap: wrap; }
 .hero-title .nowrap { white-space: nowrap; }
 .hero-title .br-narrow { display: none; }
@@ -177,722 +246,571 @@ p { margin: 0; }
   transition: transform .3s var(--ease-in), opacity .2s linear .05s; }
 .rot-word.no-anim .ch { transition: none; }
 @media (prefers-reduced-motion: reduce) { .rotator, .rot-word .ch { transition: none !important; } }
-.hero .eyebrow { margin-bottom: 1.6rem; display: flex; align-items: center; gap: 0.7rem; }
-.hero .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--muted); }
-.hero-sub { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem 4rem; margin-top: clamp(1.8rem, 4vw, 3rem); align-items: end; }
-.hero-sub .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
-@media (max-width: 760px) { .hero-sub { grid-template-columns: minmax(0, 1fr); } .hero-sub .cta { justify-content: flex-start; } }
+.display.hero-title { font-size: var(--t-hero-sentence); }  /* the longer kept sentence: "Making adjudication" stays on one line at 390px */
+.hero .lede { margin-top: var(--s-6); max-width: 36rem; }
+.hero .actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+.hero figure { margin-top: clamp(var(--s-8), 3rem + 4vw, var(--s-10)); }
+.js .rise { opacity: 0; transform: translate3d(0, var(--rise), 0); }
+.rise.is-in { opacity: 1; transform: none; transition: opacity 600ms var(--ease), transform 600ms var(--ease); transition-delay: var(--delay, 0ms); }
 
-
-/* ---------- figures ---------- */
-figure { margin: 0; }
-.plate { background: var(--plate); border-radius: 4px; overflow: hidden; }
-.plate .frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--plate); }
-.plate.hero-plate .frame { aspect-ratio: 1920 / 820; }
-.plate video, .plate img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-.figcap { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0.4rem 1.25rem; align-items: start; padding: 1rem 0 0; font-size: 0.92rem; line-height: 1.375rem; color: var(--muted); }
-.figcap .fig-n { font: 500 0.75rem/1.375rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
-.figcap .ctrls { display: flex; gap: 0.4rem; margin-top: calc((1.375rem - 36px) / 2); }
-.icon-btn { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--rule); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; transition: border-color .15s, background .15s; }
-.icon-btn:hover { border-color: var(--ink); background: var(--plate); }
-.icon-btn svg { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.icon-btn svg .fill { fill: currentColor; }
-@media (max-width: 560px) { .figcap { grid-template-columns: minmax(0, 1fr) auto; } .figcap .fig-n { grid-column: 1 / -1; } .figcap .ctrls { margin-top: 0; } }
-.play-overlay { position: absolute; inset: auto auto 14px 14px; display: none; }
-.reduced .play-overlay { display: block; }
-
-.fig-block { margin-block: var(--sp-fig); }
+/* ===================== figures ===================== */
+.plate { position: relative; background: var(--surface); border: 1px solid var(--line-subtle); border-radius: var(--r-media); overflow: hidden; }
+.plate .frame { position: relative; aspect-ratio: 16 / 9; }
+.plate.wide-frame .frame { aspect-ratio: 1920 / 820; }
+.plate video, .plate img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.figcap { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-4); padding-top: var(--s-4); }
+.figcap > span:first-child { font-size: var(--t-small); line-height: 1.5; color: var(--ink-3); padding-top: 7px; max-width: 48rem; }
+.ctrls { display: flex; gap: var(--s-2); }
 @media (max-width: 640px) {
-  .fig-block .plate { margin-left: calc(-1 * var(--gutter-l)); margin-right: calc(-1 * var(--gutter-r)); border-radius: 0; }
+  .bleed .plate { margin-left: calc(-1 * var(--gutter-l)); margin-right: calc(-1 * var(--gutter-r)); border-radius: 0; border-inline: 0; }
 }
 
-/* ---------- sections ---------- */
-section.chapter { padding-block: var(--sp-section); background: var(--paper); border-top: 1px solid var(--rule); }
-section.chapter.band-alt { background: var(--band); }
-.chapter-head.sub { margin-top: var(--sp-block); }
-.mt-gap { margin-top: var(--sp-gap); }
-.mb-gap { margin-bottom: var(--sp-gap); }
-.mt-block { margin-top: var(--sp-block); }
-.chapter-head { display: grid; gap: 1.1rem; margin-bottom: var(--sp-gap); }
-.chapter-head .mono-label { color: var(--accent); }
+/* ===================== reveal ===================== */
+.js .reveal { opacity: 0; transform: translate3d(0, var(--rise), 0); transition: opacity var(--d-slow) var(--ease), transform var(--d-slow) var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
 
-/* ---------- opportunity and expansion ---------- */
-.opportunity-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; margin-top: var(--sp-gap); margin-bottom: var(--sp-block); }
-.opportunity-proof h4, .specialty-grid h4 { margin: 0; font: 500 1.35rem/1.25 var(--f-display); color: var(--ink); }
-.specialty-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: var(--sp-gap); }
-.specialty-grid article { border-top: 1px solid var(--ink); padding-top: 1.25rem; display: grid; gap: 0.8rem; align-content: start; }
-.specialty-grid p { font-size: 0.95rem; line-height: 1.5; }
-.specialty-grid .mono-label { color: var(--accent); font-size: 0.75rem; }
-.specialty-grid .num { margin: 0.2rem 0 0; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
-.specialty-grid .num small { font-size: 0.45em; color: var(--muted); letter-spacing: 0; }
-.specialty-grid .specialty-next { color: var(--ink); border-top: 1px solid var(--rule); padding-top: 0.8rem; }
-.cite { font-size: 0.8em; white-space: nowrap; }
-.prose .evidence-note { font-size: 0.95rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; }
-.opportunity-sources { border-top: 1px solid var(--rule); padding-top: 1rem; }
-.opportunity-sources summary { cursor: pointer; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
-.opportunity-sources .pubs { margin-top: 1.5rem; }
-.opportunity-sources li:target { outline: 1px solid var(--accent); outline-offset: 0.4rem; }
-.mast nav { gap: 1rem; }
-.mast nav a { white-space: nowrap; }
-@media (max-width: 1080px) { .mast nav { gap: 0.65rem; } .mast nav a { font-size: 0.78rem; } .mast .wide { gap: 0.8rem; } }
-@media (max-width: 940px) { .mast nav { display: none; } .mast-actions { margin-left: auto; } }
-@media (max-width: 760px) { .specialty-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 860px) { .opportunity-proof { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---------- key figures ---------- */
-.figures-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin-top: var(--sp-fig); }
-.stat { display: grid; gap: 0.45rem; align-content: start; padding-top: 1rem; border-top: 1px solid var(--ink); }
-.stat .num { font-size: clamp(2.6rem, 5vw, 3.9rem); line-height: 0.95; color: var(--ink); letter-spacing: -0.02em; }
-.stat .num small { font-size: 0.5em; color: var(--muted); letter-spacing: 0; }
-.stat .num.pair { white-space: nowrap; font-size: clamp(2.2rem, 3.6vw, 3.1rem); line-height: 1.15; }
-.stat p { font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft); }
-.stat .src { font: 500 0.78rem/1.4 var(--f-body); letter-spacing: 0.01em; color: var(--muted); }
-@media (max-width: 900px) { .figures-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.stat .viz { display: flex; height: 6px; width: 100%; margin: 0.15rem 0 0.1rem; }
-.stat .viz.bar i { display: block; height: 100%; }
-.stat .viz.bar .ai { background: var(--ink); }
-.stat .viz.bar .hu { background: var(--amber); }
-.stat .viz.bar .track { background: var(--rule); }
-.stat .viz.forest { height: 14px; overflow: visible; }
-.stat .viz.forest .ax { stroke: var(--rule); stroke-width: 1; }
-.stat .viz.forest .one { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
-.stat .viz.forest .ci { stroke: var(--ink); stroke-width: 1.2; }
-.stat .viz.forest .ai { fill: var(--accent); }
-.stat .viz.forest .cm { fill: var(--ink); }
-@media (max-width: 560px) {
-  .figures-strip { gap: 1.3rem 1.1rem; }
-  .stat { gap: 0.3rem; padding-top: 0.7rem; }
-  .stat .num { font-size: 2.15rem; }
-  .stat .num.pair { font-size: 1.55rem; line-height: 1.38; }
-  .stat p { font-size: 0.84rem; line-height: 1.3; }
-  .stat .src { font-size: 0.68rem; }
-}
-
-/* ---------- pain ledger ---------- */
-.ledger { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--rule); }
-.ledger > div { padding: 1.4rem 1.4rem 1.6rem 0; display: grid; gap: 0.5rem; align-content: start; }
-.ledger > div + div { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
-.ledger h4 { margin: 0; font: 500 1.25rem/1.2 var(--f-display); color: var(--ink); }
-.ledger p { font-size: 0.93rem; line-height: 1.5; }
-.ledger .num-inline { font-family: var(--f-display); font-size: 1.15em; color: var(--accent); white-space: nowrap; }
-@media (max-width: 900px) {
-  .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ledger > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .ledger > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-}
-@media (max-width: 520px) {
-  .ledger { grid-template-columns: minmax(0, 1fr); }
-  .ledger > div, .ledger > div + div { padding: 1.2rem 0; border-left: 0; }
-  .ledger > div + div { border-top: 1px solid var(--rule); }
-}
-
-/* ---------- readers list ---------- */
-.readers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 1.8rem 0.4rem; }
-.reader { padding: 1.3rem 1.3rem 1.4rem; background: var(--plate); border-radius: 4px; display: grid; gap: 0.6rem; align-content: start; }
-.reader .tag { font: 500 0.72rem/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.reader h4 { margin: 0; font: 500 1.2rem/1.25 var(--f-display); color: var(--ink); }
-.reader p { font-size: 0.95rem; line-height: 1.5; }
-@media (max-width: 620px) { .readers { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---------- studies ---------- */
-.studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.study { border: 1px solid var(--rule); border-radius: 4px; padding: 1.5rem; display: grid; gap: 1rem; align-content: start; background: var(--surface); }
-.study .top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
-.study h4 { margin: 0; font-family: var(--f-display); font-weight: 400; line-height: 1.15; color: var(--ink); font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
-.study dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem 1.2rem; margin: 0; font-size: 0.93rem; }
-.study dt { font: 500 0.72rem/1.9 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.study dd { margin: 0; color: var(--ink-soft); }
-@media (max-width: 760px) { .studies { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---------- operating point ---------- */
-.op { background: var(--plate); border-radius: 4px; padding: clamp(1.2rem, 3vw, 2.2rem); display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 4vw, 3rem); }
-@media (max-width: 860px) { .op { grid-template-columns: minmax(0, 1fr); } }
-.op-choices { display: grid; gap: 0.5rem; margin-top: 1rem; }
-.op-choice { position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; padding: 0.8rem 0.95rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); cursor: pointer; transition: border-color .15s; }
-.op-choice:hover { border-color: var(--muted); }
-.op-choice input { position: absolute; opacity: 0; pointer-events: none; }
-.op-choice .dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--muted); display: grid; place-items: center; }
-.op-choice .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .15s; }
-.op-choice:has(input:checked) { border-color: var(--ink); }
-.op-choice:has(input:checked) .dot { border-color: var(--ink); }
-.op-choice:has(input:checked) .dot::after { transform: scale(1); }
-.op-choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.op-choice .t { font-size: 0.95rem; line-height: 1.35; color: var(--ink); }
-.op-choice .t small { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
-.op-choice .r { font: 500 0.8rem/1 var(--f-mono); color: var(--muted); white-space: nowrap; }
-.op-read { display: grid; gap: 1.2rem; align-content: start; }
-.op-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.op-nums .num { font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; color: var(--ink); letter-spacing: -0.02em; }
-.op-nums p { font-size: 0.88rem; color: var(--muted); margin-top: 0.3rem; }
-.op-bar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; gap: 2px; background: var(--plate); }
-.op-bar span { display: block; height: 100%; transition: flex-basis .45s cubic-bezier(.2,.7,.2,1); }
-.op-bar .ai { background: var(--ink); }
-.op-bar .hu { background: var(--amber); }
-.op-legend { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.82rem; color: var(--muted); }
-.op-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-.chart-wrap { position: relative; }
-.chart-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
-.chart-wrap .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--on-ink); font: 500 0.75rem/1.35 var(--f-mono); padding: 0.4rem 0.55rem; border-radius: 3px; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity .12s; }
-.chart-title { font: 500 0.95rem/1.3 var(--f-body); color: var(--ink); }
-.chart-sub { font-size: 0.82rem; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .op-bar span { transition: none; } }
-
-/* ---------- table ---------- */
-.tbl-wrap { overflow-x: auto; border-top: 1px solid var(--ink); }
-table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.95rem; }
-th, td { text-align: left; padding: 0.8rem 0.9rem 0.8rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-th { font: 500 0.72rem/1.4 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-td.n { font-family: var(--f-display); font-size: 1.25rem; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
-td.n.hi { color: var(--ink); font-weight: 500; }
-td .sub { display: block; font-size: 0.8rem; color: var(--muted); }
-.mace th:first-child, .mace td:first-child { width: 30%; }
-.tbl-note { font-size: 0.85rem; color: var(--muted); margin-top: 0.8rem; }
-
-/* ---------- timeline ---------- */
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--rule); }
-.timeline li { position: relative; padding: 1.8rem 1.2rem 0 0; display: grid; gap: 0.45rem; align-content: start; }
-.timeline li::before { content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--paper); }
-.timeline li.next::before { background: var(--paper); border: 1.5px dashed var(--amber); width: 15px; height: 15px; }
-.timeline .when { font: 500 0.72rem/1.4 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.timeline h4 { margin: 0; font: 500 1.15rem/1.2 var(--f-display); color: var(--ink); }
-.timeline p { font-size: 0.88rem; line-height: 1.5; }
-@media (max-width: 900px) {
-  .timeline { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-left: 1.6rem; }
-  .timeline::before { left: 7px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
-  .timeline li { padding: 0; }
-  .timeline li::before { left: -1.6rem; top: 3px; }
-}
-
-/* ---------- anjana steps ---------- */
-.steps { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
-.steps li { padding: 1.1rem 1.4rem 0 0; display: grid; gap: 0.45rem; align-content: start; }
-.steps li + li { padding-left: 1.4rem; border-left: 1px solid var(--rule); }
-.steps h4 { margin: 0; font: 500 1.2rem/1.25 var(--f-display); color: var(--ink); }
-.steps p { font-size: 0.93rem; line-height: 1.5; }
-@media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } .steps li, .steps li + li { padding: 1rem 0; border-left: 0; } .steps li + li { border-top: 1px solid var(--rule); } }
-
-/* ---------- journals ---------- */
-.journals { margin-top: var(--sp-gap); display: grid; gap: 1rem; }
-.jrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
-.journal { display: grid; gap: 0.35rem; align-content: start; text-decoration: none; color: var(--ink); }
-.journal .jn { font: 400 1.3rem/1.2 var(--f-display); transition: color .15s; }
-.journal .jn i { font-style: normal; }
-.journal:hover .jn { color: var(--accent); }
-.journal .jm { font: 400 0.82rem/1.4 var(--f-body); color: var(--muted); }
-@media (max-width: 900px) { .jrow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .jrow { grid-template-columns: minmax(0, 1fr); } }
-.paper-link { text-decoration: none; }
-.paper-link:hover { color: var(--accent); }
-
-/* ---------- lab ---------- */
-.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: var(--sp-gap); }
-.person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1.4rem; background: var(--plate); border-radius: 4px; }
-.person h4 { white-space: nowrap; margin: 0.3rem 0 0.5rem; font: 500 1.25rem/1.2 var(--f-display); color: var(--ink); }
-.person p:last-child { font-size: 0.92rem; line-height: 1.5; }
-.mono-ini { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font: 500 0.82rem/1 var(--f-mono); letter-spacing: 0.06em; color: var(--ink); background: var(--surface); }
-@media (max-width: 900px) { .people { grid-template-columns: minmax(0, 1fr); } }
-.trials { margin-top: clamp(2.5rem, 6vw, 4rem); }
-.trials-label { margin-bottom: 1rem; }
-/* ---------- trial ribbon ----------
-   A credits line: trial in the display serif, treatment in italic, sponsor mark beneath a hairline.
-   Sponsor marks are transparent and set monochrome so they sit on the page in either theme;
-   heights are tuned per mark so they read at the same optical size. */
-.ribbon { margin-top: clamp(2.2rem, 5vw, 3.5rem); display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); align-items: stretch; column-gap: 1.25rem; border-block: 1px solid var(--rule); }
-.ribbon-label { margin: 0; padding-block: 1.45rem; font: 500 0.72rem/1.5 var(--f-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-.ribbon-label::before { content: ""; display: block; width: 26px; height: 1px; background: var(--muted); margin-bottom: 0.7rem; }
-.marquee { overflow: hidden; padding-block: 1.45rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.marquee:focus-visible { outline: 1px solid var(--muted); outline-offset: -1px; }
-.track { display: flex; width: max-content; animation: marquee 64s linear infinite; }
-.marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
-.set { display: flex; align-items: stretch; flex: none; }
-.trial { display: flex; flex-direction: column; width: 13.5rem; padding-inline: 1.6rem; border-left: 1px solid var(--rule); white-space: nowrap; }
-.trial b { font: 400 1.6rem/1 var(--f-display); letter-spacing: -0.01em; color: var(--ink); }
-.trial .drug { margin-top: 0.45rem; font: italic 400 1rem/1.2 "Newsreader", Georgia, serif; color: var(--muted); }
-.trial .sponsor { margin-top: auto; padding-top: 1.05rem; display: flex; align-items: center; height: calc(1.05rem + 24px); }
-.sponsor-logo { display: block; height: var(--h, 15px); width: auto; filter: var(--logo-filter); opacity: var(--logo-opacity); }
-.sponsor-logo.novartis { --h: 13px; }
-.sponsor-logo.astrazeneca { --h: 18px; }
-.sponsor-logo.bayer { --h: 24px; }
-.sponsor-logo.nhlbi { --h: 23px; }
-.sponsor-logo.akebia { --h: 14px; }
-:root { --logo-filter: grayscale(1) brightness(0); --logo-opacity: 0.62; }
-:root[data-theme="dark"] { --logo-filter: grayscale(1) brightness(0) invert(1); --logo-opacity: 0.7; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --logo-filter: grayscale(1) brightness(0) invert(1); --logo-opacity: 0.7; }
-}
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* ===================== trial ribbon (hero) =====================
+   Kept from main as a slow, pausable marquee and restyled to the tokens.
+   Two identical sets scroll -50% for a seamless loop; reduced motion gets a static, swipeable row. */
+.ribbon { margin-top: var(--s-8); display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--s-5); border-block: 1px solid var(--line-subtle); }
+.ribbon-label { padding-block: var(--s-5); font: 500 var(--t-caption)/1.5 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.marquee { overflow: hidden; padding-block: var(--s-5); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); border-radius: var(--r-chip); }
+.marquee:focus-visible { box-shadow: var(--focus); }
+.rb-track { display: flex; width: max-content; animation: rb-marquee 64s linear infinite; }
+.marquee:hover .rb-track, .marquee:focus-within .rb-track { animation-play-state: paused; }
+.rb-set { display: flex; flex: none; }
+.rb-trial { display: flex; flex-direction: column; width: 13rem; padding-inline: var(--s-5); border-left: 1px solid var(--line-subtle); white-space: nowrap; }
+.rb-trial b { font: 400 1.375rem/1.1 var(--f-serif); letter-spacing: -0.005em; color: var(--ink-strong); font-variation-settings: "opsz" 36; }
+.rb-trial .drug { margin-top: var(--s-1); font-size: var(--t-small); line-height: 1.4; color: var(--ink-3); }
+.rb-trial .sponsor { margin-top: auto; padding-top: var(--s-4); display: flex; align-items: center; height: calc(var(--s-4) + 24px); }
+.rb-trial img { height: var(--h, 15px); width: auto; filter: var(--logo-filter); opacity: var(--logo-opacity); }
+.rb-trial img.novartis { --h: 12px; }
+.rb-trial img.astrazeneca { --h: 17px; }
+.rb-trial img.bayer { --h: 22px; }
+.rb-trial img.nhlbi { --h: 21px; }
+.rb-trial img.akebia { --h: 13px; }
+@keyframes rb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 720px) {
   .ribbon { grid-template-columns: minmax(0, 1fr); }
-  .ribbon-label { padding-block: 1.1rem 0; }
-  .ribbon-label::before { display: none; }
-  .marquee { padding-block: 1rem 1.25rem; }
-  .trial { width: 11.75rem; padding-inline: 1.25rem; }
-  .trial b { font-size: 1.4rem; }
+  .ribbon-label { padding-block: var(--s-4) 0; }
+  .marquee { padding-block: var(--s-4); }
+  .rb-trial { width: 11.5rem; padding-inline: var(--s-4); }
+  .rb-trial b { font-size: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .track { animation: none; }
-  .set[aria-hidden="true"] { display: none; }
+  .rb-track { animation: none; }
+  .rb-set[aria-hidden="true"] { display: none; }
 }
-.trials-note { font-size: 0.82rem; color: var(--muted); margin-top: 0.8rem; }
 
-/* ---------- fits ---------- */
-.fits th:first-child, .fits td:first-child { width: 22%; }
-.fits td { font-size: 0.97rem; color: var(--ink-soft); }
-.fits td:first-child { font: 500 0.72rem/1.6 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.fits th { font: 500 1.1rem/1.3 var(--f-display); text-transform: none; letter-spacing: 0; color: var(--ink); }
-.fits th small { display: block; font: 400 0.8rem/1.4 var(--f-body); color: var(--muted); }
+/* ===================== audiences ===================== */
+.audiences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-4); }
+.card p { max-width: 34rem; }
+.card .link { margin-top: auto; padding-top: var(--s-5); }
+@media (max-width: 760px) { .audiences { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- next ---------- */
-.next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
-.next-list li { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.4rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
-.next-list b { font: 500 1.1rem/1.35 var(--f-display); color: var(--ink); }
-.next-list p { font-size: 0.97rem; }
-@media (max-width: 620px) { .next-list li { grid-template-columns: minmax(0, 1fr); } }
+/* ===================== method (editorial) ===================== */
+.method .prose { font-size: var(--t-body-l); }
+.method .prose p { color: var(--ink-2); }
+.method figure { margin-block: var(--block); }
+.method .after { margin-top: 0; }
+.dl-plain { display: grid; gap: var(--s-3); }
+.dl-plain li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line-subtle); font-size: var(--t-body); }
+.dl-plain li b { font-weight: 500; color: var(--ink-strong); }
+@media (max-width: 560px) { .dl-plain li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
 
-/* ---------- research ---------- */
-.pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; counter-reset: pub; }
-.pubs li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.2rem 0.6rem; counter-increment: pub; font-size: 0.95rem; line-height: 1.5; }
-.pubs li::before { content: counter(pub); font: 500 0.8rem/1.9 var(--f-mono); color: var(--muted); }
-.pubs .ttl { font: 500 1.08rem/1.35 var(--f-display); color: var(--ink); display: block; }
-.pubs .meta { color: var(--muted); font-size: 0.88rem; }
+/* ===================== capabilities ===================== */
+.feature + .feature { margin-top: var(--block); padding-top: var(--block); border-top: 1px solid var(--line-subtle); }
+.feature-head { align-items: start; row-gap: var(--s-3); margin-bottom: var(--s-6); }
+.feature-head h3 { grid-column: 1 / span 4; }
+.feature-head .feature-text { grid-column: 5 / span 7; display: grid; gap: var(--s-3); justify-items: start; }
+.feature-head .feature-text p { font-size: var(--t-body-l); color: var(--ink-2); max-width: 40rem; }
+@media (max-width: 860px) { .feature-head h3, .feature-head .feature-text { grid-column: 1 / -1; } }
 
-/* ---------- contact ---------- */
-.contact { background: var(--ink); color: var(--on-ink); }
-.contact .wide { padding-block: var(--sp-section); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
-.contact h2 { color: var(--on-ink); }
-.contact .contact-lede { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.45; }
-.contact p { color: color-mix(in srgb, var(--on-ink) 78%, transparent); }
-.contact .mono-label { color: color-mix(in srgb, var(--on-ink) 65%, transparent); }
-.contact .addr { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
-.contact .addr code { overflow-wrap: anywhere; font: 500 1.05rem/1.3 var(--f-mono); color: var(--on-ink); user-select: all; padding: 0.55rem 0.75rem; border: 1px solid color-mix(in srgb, var(--on-ink) 35%, transparent); border-radius: 3px; }
-.contact .btn { border-color: var(--on-ink); color: var(--on-ink); }
-.contact .btn:hover { background: var(--on-ink); color: var(--ink); }
-@media (max-width: 760px) { .contact .wide { grid-template-columns: minmax(0, 1fr); } }
-footer { padding-block: 2rem 2.5rem; font-size: 0.82rem; color: var(--muted); }
-footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-.ext{width:.72em;height:.72em;vertical-align:.02em;margin-left:.1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.arr{width:.9em;height:.45em;vertical-align:.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* review policy (interactive) */
+.op { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--s-7); padding: clamp(var(--s-5), 3vw, var(--s-7)); background: var(--surface); border: 1px solid var(--line-subtle); border-radius: var(--r-media); }
+@media (max-width: 960px) { .op { grid-template-columns: minmax(0, 1fr); } }
+.op-choices { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+.op-choice { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--bg); cursor: pointer; transition: border-color var(--d-base) var(--ease); }
+.op-choice:hover { border-color: var(--line-strong); }
+.op-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.op-choice .dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink-3); display: grid; place-items: center; }
+.op-choice .dot::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-strong); transform: scale(0); transition: transform var(--d-fast) var(--ease); }
+.op-choice:has(input:checked) { border-color: var(--ink-strong); }
+.op-choice:has(input:checked) .dot { border-color: var(--ink-strong); }
+.op-choice:has(input:checked) .dot::after { transform: scale(1); }
+.op-choice:has(input:focus-visible) { box-shadow: var(--focus); }
+.op-choice .t { font-size: var(--t-small); line-height: 1.4; color: var(--ink); }
+.op-choice .t small { display: block; color: var(--ink-3); font-size: var(--t-caption); margin-top: 2px; }
+.op-choice .r { font: 500 var(--t-caption)/1 var(--f-mono); color: var(--ink-3); }
+.op-read { display: grid; gap: var(--s-5); align-content: start; }
+.op-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.op-nums .num { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.5rem); line-height: 1; color: var(--ink-strong); letter-spacing: -0.02em; }
+.op-nums p { font-size: var(--t-small); color: var(--ink-3); margin-top: var(--s-2); }
+.op-bar { display: flex; height: 8px; gap: 2px; border-radius: var(--r-chip); overflow: hidden; }
+.op-bar span { height: 100%; transition: flex-basis var(--d-slow) var(--ease); }
+.op-bar .ai { background: var(--ink-strong); }
+.op-bar .hu { background: var(--signal-review); }
+.op-legend { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-caption); color: var(--ink-3); }
+.op-legend i { display: inline-block; width: 10px; height: 10px; border-radius: var(--r-chip); margin-right: 6px; vertical-align: -1px; }
+.op-legend .k-ai { background: var(--ink-strong); }
+.op-legend .k-hu { background: var(--signal-review); }
+.chart-wrap { position: relative; }
+.chart-wrap svg { width: 100%; height: auto; overflow: visible; }
+.chart-wrap .tip { position: absolute; pointer-events: none; background: var(--surface-raised); color: var(--ink-strong); border: 1px solid var(--line); font: 500 var(--t-caption)/1.35 var(--f-mono); padding: 6px 8px; border-radius: var(--r-btn); white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); opacity: 0; transition: opacity var(--d-fast) var(--ease); }
+.chart-title { font: 500 var(--t-small)/1.4 var(--f-sans); color: var(--ink); }
+.chart-sub { font-size: var(--t-caption); color: var(--ink-3); margin-top: 2px; }
+
+/* ===================== proof ===================== */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.stat { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.stat .num { font-size: var(--t-stat); line-height: 1; letter-spacing: -0.02em; color: var(--ink-strong); white-space: nowrap; }
+.stat .num small { font-size: .42em; color: var(--ink-3); letter-spacing: 0; }
+.stat p { color: var(--ink-2); }
+.stat .src { font-size: var(--t-caption); line-height: 1.5; color: var(--ink-3); text-decoration: none; }
+a.src:hover { color: var(--ink-strong); }
+@media (max-width: 860px) { .stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+.sub-block { margin-top: var(--block); }
+.sub-block h3 { margin-bottom: var(--s-3); }
+.small-lede { margin-bottom: var(--s-6); color: var(--ink-2); max-width: var(--prose); }
+.tbl-wrap { overflow-x: auto; max-width: var(--prose); }
+table { border-collapse: collapse; width: 100%; min-width: 420px; }
+th, td { text-align: left; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line-subtle); vertical-align: baseline; }
+thead th { font: 500 var(--t-caption)/1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom-color: var(--line); }
+td { color: var(--ink); }
+td.n { font-family: var(--f-serif); font-size: 1.375rem; color: var(--ink-strong); font-variant-numeric: tabular-nums lining-nums; }
+td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
+.pub-list { max-width: 52rem; border-top: 1px solid var(--line); }
+.pub-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--line-subtle); text-decoration: none; }
+.pub-list .jn { font: 400 var(--t-h4)/1.3 var(--f-serif); color: var(--ink-strong); }
+.pub-list .jm { font-size: var(--t-small); color: var(--ink-3); }
+.pub-list .yr { font: 400 var(--t-small)/1 var(--f-mono); color: var(--ink-3); grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+.pub-list a:hover .jn { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+
+/* ===================== why now / specialties ===================== */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.facts .stat h4 { margin-top: var(--s-1); }
+.facts .stat .num { font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); }
+.facts .arr { display: inline-block; width: .7em; height: .35em; vertical-align: .18em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+.takeaway { margin-top: var(--block); font: 400 var(--t-quote)/1.3 var(--f-serif); font-style: italic; letter-spacing: -0.01em; color: var(--ink-strong); max-width: 40rem; }
+.sources { margin-top: var(--s-7); max-width: var(--prose); border-top: 1px solid var(--line-subtle); padding-top: var(--s-4); }
+.sources summary { cursor: pointer; font: 500 var(--t-small)/1.4 var(--f-sans); color: var(--ink-2); list-style: none; display: inline-flex; gap: var(--s-2); align-items: center; border-radius: var(--r-chip); }
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary::before { content: "+"; font-family: var(--f-mono); width: 1ch; }
+.sources[open] summary::before { content: "−"; }
+.sources summary:hover { color: var(--ink-strong); }
+.pubs { margin-top: var(--s-5); display: grid; gap: var(--s-4); counter-reset: pub; }
+.pubs li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 var(--s-2); counter-increment: pub; font-size: var(--t-small); line-height: 1.5; }
+.pubs li::before { content: counter(pub); font: 400 var(--t-caption)/1.9 var(--f-mono); color: var(--ink-3); }
+.pubs li:target { box-shadow: -12px 0 0 -10px var(--ink-strong); }
+.pubs .ttl { display: block; font: 500 1rem/1.4 var(--f-serif); color: var(--ink-strong); text-decoration: none; }
+.pubs .ttl:hover { text-decoration: underline; }
+.pubs .meta { color: var(--ink-3); }
+.spec { max-width: 64rem; }
+.spec table { min-width: 600px; }
+.spec td:first-child { width: 28%; }
+.spec td b { display: block; font: 400 1.25rem/1.25 var(--f-serif); color: var(--ink-strong); }
+.spec td .sub { margin-top: 2px; }
+.cite { font-size: var(--t-caption); color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+.note { margin-top: var(--s-6); font-size: var(--t-small); line-height: 1.5; color: var(--ink-3); max-width: var(--prose); }
+
+/* ===================== team ===================== */
+.people { margin-top: var(--s-7); border-top: 1px solid var(--line); max-width: 64rem; }
+.person { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s-2) var(--s-6); padding: var(--s-5) 0; border-bottom: 1px solid var(--line-subtle); }
+.person h4 { font-weight: 400; }
+.person .role { font-size: var(--t-small); color: var(--ink-3); margin-top: var(--s-1); }
+.person p:last-child { color: var(--ink-2); }
+@media (max-width: 700px) { .person { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===================== security ===================== */
+.security .grid > .prose { grid-column: 5 / span 8; }
+.security .grid > .head { grid-column: 1 / span 4; margin-bottom: 0; }
+@media (max-width: 860px) { .security .grid > .prose, .security .grid > .head { grid-column: 1 / -1; } .security .grid > .head { margin-bottom: var(--s-6); } }
+.todo { border: 1px dashed var(--line-strong); border-radius: var(--r-btn); padding: var(--s-4); font-size: var(--t-small); color: var(--ink-2); }
+.todo b { font: 500 var(--t-caption)/1 var(--f-mono); letter-spacing: .04em; color: var(--ink-strong); margin-right: var(--s-2); }
+
+/* ===================== closing ===================== */
+.closing { background: var(--surface); border-top: 1px solid var(--line-subtle); padding-block: var(--section); }
+.closing .page { display: grid; gap: var(--s-6); justify-items: start; }
+.closing .lede { max-width: 38rem; }
+.closing .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-2); }
+.addr { font: 400 var(--t-small)/1.4 var(--f-mono); color: var(--ink-2); user-select: all; overflow-wrap: anywhere; }
+.copy { background: none; border: 0; padding: var(--s-1) var(--s-2); font: 500 var(--t-small)/1.4 var(--f-sans); color: var(--ink-3); cursor: pointer; border-radius: var(--r-btn); }
+.copy:hover { color: var(--ink-strong); }
+
+/* ===================== footer ===================== */
+.site-footer { padding-block: var(--s-8) calc(var(--s-7) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-subtle); font-size: var(--t-small); color: var(--ink-3); }
+.footer-cols { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--s-6); }
+.footer-cols h4 { font: 500 var(--t-caption)/1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s-3); }
+.footer-cols ul { display: grid; gap: var(--s-2); }
+.footer-cols a { text-decoration: none; color: var(--ink-2); }
+.footer-cols a:hover { color: var(--ink-strong); }
+.footer-cols .brand { margin-bottom: var(--s-4); }
+.footer-legal { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--line-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); font-size: var(--t-caption); line-height: 1.6; }
+.footer-legal p { max-width: 52rem; }
+@media (max-width: 860px) { .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-cols > :first-child { grid-column: 1 / -1; } }
 </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="mast wrap">
-  <div class="wide">
-    <a class="brand" href="#top" aria-label="Anjana home">
-      <svg viewBox="0 0 30 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 3.1a8.5 8.5 0 0 1 0 13.8a8.5 8.5 0 0 1 0-13.8z" fill="var(--amber)"/></svg>
+<header class="site-header wrap" id="site-header">
+  <div class="page">
+    <a class="brand" href="#top" aria-label="Anjana, back to top">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path class="lens" d="M15 3.1a8.5 8.5 0 0 1 0 13.8a8.5 8.5 0 0 1 0-13.8z"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <b>Anjana</b>
     </a>
-    <nav aria-label="Sections">
-      <a href="#problem">1 · Problem</a>
-      <a href="#method">2 · Method</a>
-      <a href="#evidence">3 · Evidence</a>
-      <a href="#copilot">4 · Anjana</a>
-      <a href="#why-now">5 · Why now</a>
-      <a href="#expansion">6 · Expansion</a>
-      <a href="#lab">7 · The lab</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#method">Method</a>
+      <a href="#product">Product</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#specialties">Specialties</a>
+      <a href="#team">Team</a>
     </nav>
-    <div class="mast-actions">
-      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8.5 8.5 0 0 1-11-11 8.5 8.5 0 1 0 11 11Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
       </button>
-      <a class="btn" href="#contact">Talk to us</a>
+      <a class="btn btn-primary" href="#contact">Talk to Us</a>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </div>
 </header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Main, mobile">
+    <a href="#method">Method</a>
+    <a href="#product">Product</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#specialties">Specialties</a>
+    <a href="#team">Team</a>
+  </nav>
+  <a class="btn btn-primary" href="#contact">Talk to Us</a>
+</div>
 
-<main id="top">
+<main id="main">
   <!-- ================= HERO ================= -->
-  <section class="hero wrap">
-    <div class="hero-art" aria-hidden="true">
-      <svg class="ha-defs" width="0" height="0" focusable="false">
-          <defs>
-          <linearGradient id="ha-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--sheet-lit)"/><stop offset="1" stop-color="var(--sheet-1)"/></linearGradient>
-          <filter id="ha-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow class="sh" dx="-3" dy="5" stdDeviation="5"/></filter>
-          <clipPath id="ha-clip"><rect x="0" y="0" width="430" height="560" rx="3"/></clipPath>
-        </defs>
-      </svg>
-      <svg class="ha-layer" data-k="1.6" viewBox="0 0 420 520" focusable="false"><g filter="url(#ha-sh)" stroke-width="0.8"><rect class="s3" width="430" height="560" rx="3" transform="translate(116 140) rotate(-10)"/><rect class="s2" width="430" height="560" rx="3" transform="translate(124 130) rotate(-14)"/></g></svg>
-      <svg class="ha-layer" data-k="0.6" viewBox="0 0 420 520" focusable="false"><g filter="url(#ha-sh)" stroke-width="0.8"><g transform="translate(132 122) rotate(-18)">
-            <path class="tab" d="M14 2 V-16 q0 -6 6 -6 H86 q6 0 8 6 L100 2 Z"/>
-            <rect class="folder" width="430" height="560" rx="3"/>
-          </g><rect class="s3" width="430" height="560" rx="3" transform="translate(140 117) rotate(-21)"/></g></svg>
-      <svg class="ha-layer" data-k="-0.5" viewBox="0 0 420 520" focusable="false"><g filter="url(#ha-sh)" stroke-width="0.8"><g transform="translate(148 112) rotate(-24)">
-            <rect class="s1" width="430" height="560" rx="3"/>
-            <g clip-path="url(#ha-clip)">
-              <path class="g-min" d="M80 30V210 M90 30V210 M100 30V210 M110 30V210 M130 30V210 M140 30V210 M150 30V210 M160 30V210 M180 30V210 M190 30V210 M200 30V210 M210 30V210 M230 30V210 M240 30V210 M250 30V210 M260 30V210 M280 30V210 M290 30V210 M300 30V210 M310 30V210 M330 30V210 M340 30V210 M350 30V210 M70 40H350 M70 50H350 M70 60H350 M70 70H350 M70 90H350 M70 100H350 M70 110H350 M70 120H350 M70 140H350 M70 150H350 M70 160H350 M70 170H350 M70 190H350 M70 200H350 M70 210H350"/>
-              <path class="g-maj" d="M70 30V210 M120 30V210 M170 30V210 M220 30V210 M270 30V210 M320 30V210 M70 30H350 M70 80H350 M70 130H350 M70 180H350"/>
-              <path class="ecg" d="M78 125 H92 q6 -7 12 0 h8 l4 5 l5 -46 l6 56 l4 -15 h10 q9 -13 18 0 H171 H185 q6 -7 12 0 h8 l4 5 l5 -46 l6 56 l4 -15 h10 q9 -13 18 0 H264 H278 q6 -7 12 0 h8 l4 5 l5 -46 l6 56 l4 -15 h10 q9 -13 18 0 H357 H342"/>
-            </g>
-          </g></g></svg>
-    </div>
-    <div class="wide">
-      <h1 class="hero-title" aria-label="Making adjudication scalable, reliable, affordable, fast and auditable, so it becomes the default."><span aria-hidden="true">Making adjudication<br> <span class="nowrap"><span class="rotator" data-words="scalable reliable affordable fast auditable" data-start="2"><span class="rot-word is-current">affordable</span></span>,</span><br class="br-narrow"> so it<br class="br-wide"> becomes the <em>default.</em></span></h1>
-      <div class="hero-sub">
-        <p class="lede">Anjana is an AI copilot for clinical events committees. It reads every dossier first and sends physicians only the cases that need them.</p>
-        <div class="cta">
-          <a class="btn solid" href="#method">See how it works</a>
-          <a class="btn" href="#evidence">Read the evidence</a>
-        </div>
+  <section class="hero wrap" id="top">
+    <div class="page">
+      <h1 class="display hero-title rise" style="--delay:60ms" aria-label="Making adjudication scalable, reliable, affordable, fast and auditable, so it becomes the default."><span aria-hidden="true">Making adjudication<br> <span class="nowrap"><span class="rotator" data-words="scalable reliable affordable fast auditable" data-start="2"><span class="rot-word is-current">affordable</span></span>,</span><br class="br-narrow"> so it<br class="br-wide"> becomes the default.</span></h1>
+      <p class="lede rise" style="--delay:120ms">Anjana reads every event dossier first and sends physicians only the cases that need them.</p>
+      <div class="actions rise" style="--delay:180ms">
+        <a class="btn btn-primary" href="#contact">Talk to Us</a>
+        <a class="link" href="#evidence">Read the Evidence</a>
       </div>
-
-      <div class="ribbon" aria-label="Global outcome trials led or adjudicated by the Brigham group">
+      <div class="ribbon rise" style="--delay:220ms" aria-label="Global outcome trials led or adjudicated by the Brigham group">
         <p class="ribbon-label">From the Brigham group that led or adjudicated</p>
         <div class="marquee" tabindex="0" aria-label="Trials, treatments and sponsors. Hover or focus to pause.">
-        <div class="track">
-          <div class="set" role="list">
-            <span class="trial" role="listitem"><b>PARAGON-HF</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="sponsor-logo novartis" src="media/logos/novartis.svg" alt="Novartis"></span></span>
-            <span class="trial" role="listitem"><b>PARADISE-MI</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="sponsor-logo novartis" src="media/logos/novartis.svg" alt="Novartis"></span></span>
-            <span class="trial" role="listitem"><b>DELIVER</b><span class="drug">dapagliflozin</span><span class="sponsor"><img class="sponsor-logo astrazeneca" src="media/logos/astrazeneca.png" alt="AstraZeneca"></span></span>
-            <span class="trial" role="listitem"><b>FINEARTS-HF</b><span class="drug">finerenone</span><span class="sponsor"><img class="sponsor-logo bayer" src="media/logos/bayer.svg" alt="Bayer"></span></span>
-            <span class="trial" role="listitem"><b>INVESTED</b><span class="drug">influenza vaccine</span><span class="sponsor"><img class="sponsor-logo nhlbi" src="media/logos/nhlbi.svg" alt="NHLBI"></span></span>
-            <span class="trial" role="listitem"><b>PRO2TECT</b><span class="drug">vadadustat</span><span class="sponsor"><img class="sponsor-logo akebia" src="media/logos/akebia.svg" alt="Akebia"></span></span>
-            <span class="trial" role="listitem"><b>INNO2VATE</b><span class="drug">vadadustat</span><span class="sponsor"><img class="sponsor-logo akebia" src="media/logos/akebia.svg" alt="Akebia"></span></span>
+          <div class="rb-track">
+          <div class="rb-set" role="list">
+            <span class="rb-trial" role="listitem"><b>PARAGON-HF</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt="Novartis"></span></span>
+            <span class="rb-trial" role="listitem"><b>PARADISE-MI</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt="Novartis"></span></span>
+            <span class="rb-trial" role="listitem"><b>DELIVER</b><span class="drug">dapagliflozin</span><span class="sponsor"><img class="astrazeneca" src="media/logos/astrazeneca.png" alt="AstraZeneca"></span></span>
+            <span class="rb-trial" role="listitem"><b>FINEARTS-HF</b><span class="drug">finerenone</span><span class="sponsor"><img class="bayer" src="media/logos/bayer.svg" alt="Bayer"></span></span>
+            <span class="rb-trial" role="listitem"><b>INVESTED</b><span class="drug">influenza vaccine</span><span class="sponsor"><img class="nhlbi" src="media/logos/nhlbi.svg" alt="NHLBI"></span></span>
+            <span class="rb-trial" role="listitem"><b>PRO2TECT</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt="Akebia"></span></span>
+            <span class="rb-trial" role="listitem"><b>INNO2VATE</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt="Akebia"></span></span>
           </div>
-          <div class="set" aria-hidden="true">
-            <span class="trial"><b>PARAGON-HF</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="sponsor-logo novartis" src="media/logos/novartis.svg" alt=""></span></span>
-            <span class="trial"><b>PARADISE-MI</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="sponsor-logo novartis" src="media/logos/novartis.svg" alt=""></span></span>
-            <span class="trial"><b>DELIVER</b><span class="drug">dapagliflozin</span><span class="sponsor"><img class="sponsor-logo astrazeneca" src="media/logos/astrazeneca.png" alt=""></span></span>
-            <span class="trial"><b>FINEARTS-HF</b><span class="drug">finerenone</span><span class="sponsor"><img class="sponsor-logo bayer" src="media/logos/bayer.svg" alt=""></span></span>
-            <span class="trial"><b>INVESTED</b><span class="drug">influenza vaccine</span><span class="sponsor"><img class="sponsor-logo nhlbi" src="media/logos/nhlbi.svg" alt=""></span></span>
-            <span class="trial"><b>PRO2TECT</b><span class="drug">vadadustat</span><span class="sponsor"><img class="sponsor-logo akebia" src="media/logos/akebia.svg" alt=""></span></span>
-            <span class="trial"><b>INNO2VATE</b><span class="drug">vadadustat</span><span class="sponsor"><img class="sponsor-logo akebia" src="media/logos/akebia.svg" alt=""></span></span>
+          <div class="rb-set" aria-hidden="true">
+            <span class="rb-trial"><b>PARAGON-HF</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt=""></span></span>
+            <span class="rb-trial"><b>PARADISE-MI</b><span class="drug">sacubitril/valsartan</span><span class="sponsor"><img class="novartis" src="media/logos/novartis.svg" alt=""></span></span>
+            <span class="rb-trial"><b>DELIVER</b><span class="drug">dapagliflozin</span><span class="sponsor"><img class="astrazeneca" src="media/logos/astrazeneca.png" alt=""></span></span>
+            <span class="rb-trial"><b>FINEARTS-HF</b><span class="drug">finerenone</span><span class="sponsor"><img class="bayer" src="media/logos/bayer.svg" alt=""></span></span>
+            <span class="rb-trial"><b>INVESTED</b><span class="drug">influenza vaccine</span><span class="sponsor"><img class="nhlbi" src="media/logos/nhlbi.svg" alt=""></span></span>
+            <span class="rb-trial"><b>PRO2TECT</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt=""></span></span>
+            <span class="rb-trial"><b>INNO2VATE</b><span class="drug">vadadustat</span><span class="sponsor"><img class="akebia" src="media/logos/akebia.svg" alt=""></span></span>
+          </div>
           </div>
         </div>
-        </div>
       </div>
-
-      <div class="figures-strip" aria-label="Key results">
-        <div class="stat">
-          <span class="num">84%</span>
-          <span class="viz bar" aria-hidden="true"><i class="ai" style="flex-basis:84%"></i><i class="hu" style="flex-basis:16%"></i></span>
-          <p>fewer physician reviews</p>
-          <span class="src">DELIVER · 1,597 events</span>
-        </div>
-        <div class="stat">
-          <span class="num">91%</span>
-          <span class="viz bar" aria-hidden="true"><i class="ai" style="flex-basis:91%"></i><i class="track" style="flex-basis:9%"></i></span>
-          <p>agreement with the committee</p>
-          <span class="src">DELIVER · κ 0.73</span>
-        </div>
-        <div class="stat">
-          <span class="num pair">0.76 <small>vs</small> 0.77</span>
-          <svg class="viz forest" viewBox="0 0 120 14" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><line class="ax" x1="0" y1="7" x2="120" y2="7"/><line class="one" x1="96" y1="1" x2="96" y2="13"/><line class="ci" x1="14.4" y1="4" x2="67.2" y2="4"/><circle class="ai" cx="38.4" cy="4" r="2.6"/><line class="ci" x1="16.8" y1="10" x2="69.6" y2="10"/><rect class="cm" x="38.4" y="7.6" width="4.8" height="4.8"/></svg>
-          <p>same trial result, AI vs committee</p>
-          <span class="src">DELIVER · hazard ratio</span>
-        </div>
-        <div class="stat">
-          <span class="num">Cents</span>
-          <span class="viz bar" aria-hidden="true"><i class="ai" style="flex-basis:3%"></i><i class="track" style="flex-basis:97%"></i></span>
-          <p>per dossier, not physician hours</p>
-          <span class="src">Circ Heart Fail 2025</span>
-        </div>
-      </div>
-      </div>
-
-      <figure class="fig-block plate-fig">
-        <div class="plate hero-plate" data-fig="hero" data-autoplay="always">
+      <!-- TODO: replace this rendered sketch with a real screenshot of the Anjana adjudicator workspace (dark and light versions, no browser chrome). -->
+      <figure class="rise bleed" style="--delay:280ms">
+        <div class="plate" data-fig="fig6" data-label="the adjudicator workspace">
           <div class="frame">
-            <img class="poster" alt="Diagram: dossiers flow into two overlapping circles representing Anjana, then split into three lanes: confident event, confident no event, and uncertain cases routed to a human reviewer." src="" loading="eager">
-            <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            <img class="poster" alt="The Anjana adjudicator workspace: a queue of events with AI recommendations; the redacted source dossier on the left and the AI recommendation, Reject HF hospitalization, with criteria and evidence counts on the right; a decision form signed by the adjudicator." src="" fetchpriority="high">
+            <video muted playsinline preload="none" aria-hidden="true"></video>
           </div>
         </div>
         <figcaption class="figcap">
-          <span class="fig-n">Overview</span>
-          <span>Readers agree: decision recorded. Readers disagree: a physician decides.</span>
-          <span class="ctrls"><button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" data-act="toggle" aria-label="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button></span>
+          <span>The adjudicator workspace. Synthetic case.</span>
+          <span class="ctrls"><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ================= PROBLEM ================= -->
-  <section class="chapter band-alt wrap" id="problem">
-    <div class="col chapter-head">
-      <p class="mono-label">1 · The problem</p>
-      <h2>The gold standard is a committee of physicians, <em>reading.</em></h2>
-    </div>
-
-    <figure class="wide fig-block">
-      <div class="plate" data-fig="fig1">
-        <div class="frame">
-          <img class="poster" alt="Fig. 1: A trial site reports an event; a redacted, translated dossier is read by Physician A and Physician B; when they disagree, a committee meeting decides. 1,597 potential heart-failure hospitalizations in DELIVER each went through this process. Two committees reading the same dossiers agree at kappa of about 0.60." src="" loading="lazy">
-          <video muted playsinline preload="none" aria-hidden="true"></video>
-        </div>
+  <!-- ================= AUDIENCES ================= -->
+  <section class="band wrap" aria-labelledby="aud-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Who it is for</p>
+        <h2 id="aud-h">One Workflow for Sponsors and Committees</h2>
       </div>
-      <figcaption class="figcap">
-        <span class="fig-n">Fig. 1</span>
-        <span>Adjudication today: every dossier read twice. Squares illustrative.</span>
-        <span class="ctrls">
-          <button class="icon-btn" data-act="replay" aria-label="Replay figure 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button>
-          <button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button>
-          <button class="icon-btn" data-act="toggle" aria-label="Pause figure 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button>
-        </span>
-      </figcaption>
-    </figure>
-
-    <div class="wide ledger" role="list">
-      <div role="listitem">
-        <h4>Slow</h4>
-        <p>Closeout waits for the last dossier.</p>
-      </div>
-      <div role="listitem">
-        <h4>Costly</h4>
-        <p>Physician time grows with every event.</p>
-      </div>
-      <div role="listitem">
-        <h4>Imperfectly reproducible</h4>
-        <p>Two committees agree at only <span class="num-inline"><span class="kappa">κ</span> 0.60</span>.</p>
-      </div>
-      <div role="listitem">
-        <h4>Hard to audit</h4>
-        <p>The verdict is kept, the reasoning is not.</p>
+      <div class="audiences">
+        <article class="card reveal">
+          <h3>For Sponsors and CROs</h3>
+          <p>Spend physician time only where the AI is uncertain, and set the level of review for each trial. Pragmatic trials get committee-grade endpoints instead of diagnosis codes.</p>
+          <a class="link" href="#policy">Explore Review Policy</a>
+        </article>
+        <article class="card reveal">
+          <h3>For Endpoint Committees</h3>
+          <p>Adjudicators keep the final word. Each case arrives with the endpoint criteria checked and the supporting sentences quoted from the source record.</p>
+          <a class="link" href="#source-evidence">Explore Source Evidence</a>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ================= METHOD ================= -->
-  <section class="chapter wrap" id="method">
-    <div class="col chapter-head">
-      <p class="mono-label">2 · How it works</p>
-      <h2>Two independent readers, as in a committee.</h2>
-    </div>
-    <div class="col readers">
-      <div class="reader">
-        <span class="tag">Reader 1</span>
-        <h4>Applies the endpoint definition</h4>
-        <p>Checks each criterion and quotes the record.</p>
+  <section class="band method wrap" id="method" aria-labelledby="method-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Method</p>
+        <h2 id="method-h">Two Readers, as in a Committee</h2>
       </div>
-      <div class="reader">
-        <span class="tag">Reader 2</span>
-        <h4>Learned from physician committees</h4>
-        <p>Predicts what the committee would decide.</p>
+      <div class="prose reveal">
+        <p>The gold standard is a committee of physicians, reading. A trial site reports an event; two physicians read the redacted, translated dossier; when they disagree, the committee meets and decides. In DELIVER, 1,597 potential heart-failure hospitalizations went through this process.</p>
+        <ul class="dl-plain">
+          <li><b>Slow</b><span>Closeout waits for the last dossier.</span></li>
+          <li><b>Costly</b><span>Physician time grows with every event.</span></li>
+          <li><b>Variable</b><span>Two committees reading the same dossiers agree at <span class="kappa">κ</span> 0.60.</span></li>
+          <li><b>Hard to audit</b><span>The verdict is kept; the reasoning is not.</span></li>
+        </ul>
       </div>
-    </div>
-    <div class="col prose mt-gap">
-      <p>When they agree, the decision stands with its evidence. When they disagree, a physician decides.</p>
-    </div>
 
-    <figure class="wide fig-block">
-      <div class="plate" data-fig="fig2">
-        <div class="frame">
-          <img class="poster" alt="Fig. 2: The committee structure with Physician A and Physician B replaced by a reasoning model and a trained classifier. If they agree, the AI adjudicates with quoted evidence; if not, the case is routed to a human adjudicator." src="" loading="lazy">
-          <video muted playsinline preload="none" aria-hidden="true"></video>
+      <figure class="reveal bleed">
+        <div class="plate" data-fig="fig1" data-label="how events are adjudicated today">
+          <div class="frame">
+            <img class="poster" alt="How events are adjudicated today: a trial site reports an event; a redacted, translated dossier is read by Physician A and Physician B; when they disagree, a committee meeting decides. 1,597 potential heart-failure hospitalizations in DELIVER each went through this process. Two committees reading the same dossiers agree at kappa of about 0.60." src="" loading="lazy">
+            <video muted playsinline preload="none" aria-hidden="true"></video>
+          </div>
         </div>
+        <figcaption class="figcap">
+          <span>Adjudication today: every dossier read twice. Squares illustrative.</span>
+          <span class="ctrls"><button class="icon-btn" type="button" data-act="replay" aria-label="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span>
+        </figcaption>
+      </figure>
+
+      <div class="prose reveal">
+        <p>Anjana keeps the committee's structure. <strong>Reader 1</strong> applies the endpoint definition, checks each criterion and quotes the record. <strong>Reader 2</strong>, learned from physician committees, predicts what the committee would decide. When they agree, the decision stands with its evidence. When they disagree, a physician decides.</p>
+        <p><a class="link" href="#publications">Read the Publications</a></p>
       </div>
-      <figcaption class="figcap">
-        <span class="fig-n">Fig. 2</span>
-        <span>The committee's logic, with two AI readers.</span>
-        <span class="ctrls">
-          <button class="icon-btn" data-act="replay" aria-label="Replay figure 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button>
-          <button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button>
-          <button class="icon-btn" data-act="toggle" aria-label="Pause figure 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button>
-        </span>
-      </figcaption>
-    </figure>
 
-    <div class="col chapter-head sub">
-      <h3>Every decision shows its work: five highlighted lines instead of forty pages.</h3>
-    </div>
-
-    <figure class="wide fig-block">
-      <div class="plate" data-fig="fig3">
-        <div class="frame">
-          <img class="poster" alt="Fig. 3: A synthetic discharge summary beside the five FDA/SCTI criteria for heart-failure hospitalization. Each criterion is checked and linked to the highlighted sentence that satisfies it, ending in a decision of HF hospitalization." src="" loading="lazy">
-          <video muted playsinline preload="none" aria-hidden="true"></video>
+      <figure class="reveal bleed">
+        <div class="plate wide-frame" data-fig="hero" data-label="the overview">
+          <div class="frame">
+            <img class="poster" alt="Overview: dossiers flow into two overlapping circles representing Anjana's two readers, then split into three lanes: confident event, confident no event, and uncertain cases routed to a human reviewer." src="" loading="lazy">
+            <video muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
         </div>
+        <figcaption class="figcap">
+          <span>Readers agree: decision recorded. Readers disagree: a physician decides.</span>
+          <span class="ctrls"><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT ================= -->
+  <section class="band wrap" id="product" aria-labelledby="product-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Product</p>
+        <h2 id="product-h">What the Adjudicator Sees</h2>
       </div>
-      <figcaption class="figcap">
-        <span class="fig-n">Fig. 3</span>
-        <span>Evidence for each criterion. Synthetic record.</span>
-        <span class="ctrls">
-          <button class="icon-btn" data-act="replay" aria-label="Replay figure 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button>
-          <button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button>
-          <button class="icon-btn" data-act="toggle" aria-label="Pause figure 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button>
-        </span>
-      </figcaption>
-    </figure>
+
+      <article class="feature" id="adjudication">
+        <div class="grid feature-head reveal">
+          <h3>Adjudication</h3>
+          <div class="feature-text"><p>Two independent AI readers per event. Agreement is recorded with its evidence; disagreement goes to a physician.</p></div>
+        </div>
+        <figure class="reveal bleed">
+          <div class="plate" data-fig="fig2" data-label="the two-reader logic">
+            <div class="frame">
+              <img class="poster" alt="The committee structure with Physician A and Physician B replaced by a reasoning model and a trained classifier. If they agree, the AI adjudicates with quoted evidence; if not, the case is routed to a human adjudicator." src="" loading="lazy">
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <figcaption class="figcap"><span>The committee's logic, with two AI readers.</span><span class="ctrls"><button class="icon-btn" type="button" data-act="replay" aria-label="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span></figcaption>
+        </figure>
+      </article>
+
+      <article class="feature" id="source-evidence">
+        <div class="grid feature-head reveal">
+          <h3>Source Evidence</h3>
+          <div class="feature-text"><p>Every criterion links to the sentence in the record that satisfies it: five highlighted lines instead of forty pages.</p></div>
+        </div>
+        <figure class="reveal bleed">
+          <div class="plate" data-fig="fig3" data-label="source evidence">
+            <div class="frame">
+              <img class="poster" alt="A synthetic discharge summary beside the five FDA/SCTI criteria for heart-failure hospitalization. Each criterion is checked and linked to the highlighted sentence that satisfies it, ending in a decision of HF hospitalization." src="" loading="lazy">
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <figcaption class="figcap"><span>Evidence for each criterion. Synthetic record.</span><span class="ctrls"><button class="icon-btn" type="button" data-act="replay" aria-label="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span></figcaption>
+        </figure>
+      </article>
+
+      <article class="feature" id="triage">
+        <div class="grid feature-head reveal">
+          <h3>Triage</h3>
+          <div class="feature-text"><p>Each event gets a confidence score. Only the uncertain middle, 16% of events in DELIVER, goes to physicians.</p></div>
+        </div>
+        <figure class="reveal bleed">
+          <div class="plate" data-fig="fig4" data-label="triage">
+            <div class="frame">
+              <img class="poster" alt="1,597 potential HF hospitalizations from DELIVER sorted into five AI score categories. The share confirmed by the committee rises from 17% to 32%, 66%, 85% and 96%. The uncertain middle group, 16% of events, is routed to a human adjudicator, giving 84% fewer committee reviews and 91% agreement with the full committee." src="" loading="lazy">
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <figcaption class="figcap"><span>DELIVER. Each dot ≈1% of events; filled = committee confirmed.</span><span class="ctrls"><button class="icon-btn" type="button" data-act="replay" aria-label="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span></figcaption>
+        </figure>
+      </article>
+
+      <article class="feature" id="policy">
+        <div class="grid feature-head reveal">
+          <h3>Review Policy</h3>
+          <div class="feature-text"><p>The sponsor chooses how much physician review a trial gets. Select a policy to see its cost and agreement in DELIVER.</p></div>
+        </div>
+        <div class="op reveal" id="op">
+          <div>
+            <p class="eyebrow">Policy · DELIVER, 1,597 events</p>
+            <div class="op-choices" role="radiogroup" aria-label="Review policy">
+              <label class="op-choice"><input type="radio" name="op" id="op-0" value="0"><span class="dot"></span><span class="t">AI adjudicates everything<small>No physician review</small></span><span class="r">0%</span></label>
+              <label class="op-choice"><input type="radio" name="op" id="op-1" value="1" checked><span class="dot"></span><span class="t">Physicians review uncertain events<small>Uncertain events only</small></span><span class="r">16%</span></label>
+              <label class="op-choice"><input type="radio" name="op" id="op-2" value="2"><span class="dot"></span><span class="t">AI rules in likely events; physicians review the rest</span><span class="r">33%</span></label>
+              <label class="op-choice"><input type="radio" name="op" id="op-3" value="3"><span class="dot"></span><span class="t">AI decides only its most confident events</span><span class="r">47%</span></label>
+              <label class="op-choice"><input type="radio" name="op" id="op-4" value="4"><span class="dot"></span><span class="t">Full committee review<small>Today's standard</small></span><span class="r">100%</span></label>
+            </div>
+          </div>
+          <div class="op-read" aria-live="polite">
+            <div class="op-nums">
+              <div><span class="num" id="op-review">16%</span><p>of events reviewed by physicians</p></div>
+              <div><span class="num" id="op-agree">91%</span><p id="op-agree-sub">agreement with the full committee · κ 0.73</p></div>
+            </div>
+            <div>
+              <div class="op-bar" aria-hidden="true"><span class="ai" id="op-bar-ai" style="flex-basis:84%"></span><span class="hu" id="op-bar-hu" style="flex-basis:16%"></span></div>
+              <div class="op-legend"><span><i class="k-ai"></i>Adjudicated by AI</span><span><i class="k-hu"></i>Reviewed by physicians</span></div>
+            </div>
+            <div class="chart-wrap" id="op-chart">
+              <p class="chart-title">More review buys more agreement, with diminishing returns</p>
+              <p class="chart-sub">Agreement with the full committee vs share of events reviewed by physicians</p>
+              <svg viewBox="0 0 520 250" role="img" aria-label="Line chart of agreement versus physician review share: 0% review gives 83% agreement, 16% gives 91%, 33% gives 95%, 47% gives 97%, 100% is the committee reference."></svg>
+              <div class="tip" id="op-tip"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- ================= EVIDENCE ================= -->
-  <section class="chapter band-alt wrap" id="evidence">
-    <div class="col chapter-head">
-      <p class="mono-label">3 · The evidence</p>
-      <h2>Validated where adjudication is <em>hardest.</em></h2>
-    </div>
-    <div class="col prose">
-      <p>Tested against physician committees in DELIVER (1,597 HF hospitalizations) and PARADISE-MI (1,281 deaths, MIs and strokes), trials the models had never seen.</p>
-    </div>
-
-    <div class="wide journals" aria-label="Published in">
-      <p class="mono-label">Published in</p>
-      <div class="jrow">
-        <a class="journal" href="https://doi.org/10.1161/CIRCHEARTFAILURE.124.012514" target="_blank" rel="noopener"><span class="jn">Circulation: <i>Heart Failure</i></span><span class="jm">2025 · HF-NLP in DELIVER <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></a>
-        <a class="journal" href="https://doi.org/10.1016/j.jacc.2025.10.055" target="_blank" rel="noopener"><span class="jn">JACC</span><span class="jm">2025 · Auto-MACE in PARADISE-MI <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></a>
-        <a class="journal" href="https://doi.org/10.1001/jamacardio.2023.4859" target="_blank" rel="noopener"><span class="jn">JAMA <i>Cardiology</i></span><span class="jm">2024 · NLP in INVESTED <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></a>
-        <a class="journal" href="https://doi.org/10.1016/j.jchf.2023.02.012" target="_blank" rel="noopener"><span class="jn">JACC: <i>Heart Failure</i></span><span class="jm">2023 · NLP in health records <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></span></a>
+  <section class="band wrap" id="evidence" aria-labelledby="evidence-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Evidence</p>
+        <h2 id="evidence-h">Validated Against Physician Committees</h2>
+        <p class="lede">Tested in DELIVER (1,597 HF hospitalizations) and PARADISE-MI (1,281 deaths, MIs and strokes), trials the models had never seen.</p>
       </div>
-    </div>
-
-    <div class="col chapter-head sub">
-      <h3>The AI knows which cases are hard. Only those go to physicians.</h3>
-    </div>
-
-    <figure class="wide fig-block">
-      <div class="plate" data-fig="fig4">
-        <div class="frame">
-          <img class="poster" alt="Fig. 4: 1,597 potential HF hospitalizations from DELIVER sorted into five AI score categories. The share confirmed by the committee rises from 17% to 32%, 66%, 85% and 96%. The uncertain middle group, 16% of events, is routed to a human adjudicator, giving 84% fewer committee reviews and 91% agreement with the full committee." src="" loading="lazy">
-          <video muted playsinline preload="none" aria-hidden="true"></video>
+      <div class="stats">
+        <div class="stat reveal">
+          <span class="num">84%</span>
+          <p>fewer physician reviews</p>
+          <span class="src">DELIVER · 1,597 events</span>
+        </div>
+        <div class="stat reveal">
+          <span class="num">91%</span>
+          <p>agreement with the full committee</p>
+          <span class="src">DELIVER · <span class="kappa">κ</span> 0.73</span>
+        </div>
+        <div class="stat reveal">
+          <span class="num">0.76 <small>vs</small> 0.77</span>
+          <p>hazard ratio, AI vs committee</p>
+          <span class="src">DELIVER · HF hospitalization</span>
         </div>
       </div>
-      <figcaption class="figcap">
-        <span class="fig-n">Fig. 4</span>
-        <span>DELIVER. Each dot ≈1% of events; filled = committee confirmed.</span>
-        <span class="ctrls">
-          <button class="icon-btn" data-act="replay" aria-label="Replay figure 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button>
-          <button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button>
-          <button class="icon-btn" data-act="toggle" aria-label="Pause figure 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button>
-        </span>
-      </figcaption>
-    </figure>
+      <p class="note reveal">AI reading costs cents per dossier rather than physician hours (<i>Circulation: Heart Failure</i> 2025).</p>
 
-    <div class="col chapter-head">
-      <h3>The sponsor chooses how much review.</h3>
-    </div>
+      <div class="sub-block">
+        <div class="reveal">
+          <h3>The Trial Result Does Not Move</h3>
+          <p class="small-lede">Prespecified primary analyses give the same hazard ratio whether the committee or the AI adjudicates.</p>
+        </div>
+        <figure class="reveal bleed">
+          <div class="plate" data-fig="fig5" data-label="the hazard ratios">
+            <div class="frame">
+              <img class="poster" alt="Forest plot. DELIVER heart-failure hospitalization: committee hazard ratio 0.77 (0.67 to 0.89), AI 0.76 (0.66 to 0.88). PARADISE-MI MACE: committee 0.90 (0.77 to 1.05), Auto-MACE 0.91 (0.78 to 1.07), AI plus human review 0.92 (0.79 to 1.07)." src="" loading="lazy">
+              <video muted playsinline preload="none" aria-hidden="true"></video>
+            </div>
+          </div>
+          <figcaption class="figcap"><span>Hazard ratios (95% CI), prespecified primary analyses.</span><span class="ctrls"><button class="icon-btn" type="button" data-act="replay" aria-label="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button><button class="icon-btn" type="button" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button><button class="icon-btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg></button></span></figcaption>
+        </figure>
+      </div>
 
-    <div class="wide op" id="op">
-      <div>
-        <p class="mono-label">Strategy · DELIVER, 1,597 events</p>
-        <div class="op-choices" role="radiogroup" aria-label="Adjudication strategy">
-          <label class="op-choice"><input type="radio" name="op" id="op-0" value="0"><span class="dot"></span><span class="t">AI adjudicates everything<small>No physician review</small></span><span class="r">0%</span></label>
-          <label class="op-choice"><input type="radio" name="op" id="op-1" value="1" checked><span class="dot"></span><span class="t">Physicians review uncertain events<small>Uncertain events only</small></span><span class="r">16%</span></label>
-          <label class="op-choice"><input type="radio" name="op" id="op-2" value="2"><span class="dot"></span><span class="t">AI rules in likely events; physicians review the rest</span><span class="r">33%</span></label>
-          <label class="op-choice"><input type="radio" name="op" id="op-3" value="3"><span class="dot"></span><span class="t">AI decides only its most confident events</span><span class="r">47%</span></label>
-          <label class="op-choice"><input type="radio" name="op" id="op-4" value="4"><span class="dot"></span><span class="t">Full committee review<small>Today's standard</small></span><span class="r">100%</span></label>
+      <div class="sub-block reveal">
+        <h3>The Same Approach Extends to MACE</h3>
+        <p class="small-lede">Agreement with the committee in PARADISE-MI.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th scope="col">Endpoint</th><th scope="col">Events</th><th scope="col">Agreement</th></tr></thead>
+            <tbody>
+              <tr><td>Cardiovascular death<span class="sub">CV, non-CV or unknown</span></td><td class="n">455</td><td class="n">98%</td></tr>
+              <tr><td>Myocardial infarction</td><td class="n">659</td><td class="n">95%</td></tr>
+              <tr><td>Stroke</td><td class="n">167</td><td class="n">89%</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="op-read" aria-live="polite">
-        <div class="op-nums">
-          <div><span class="num" id="op-review">16%</span><p>of events reviewed by physicians</p></div>
-          <div><span class="num" id="op-agree">91%</span><p id="op-agree-sub">agreement with the full committee · κ 0.73</p></div>
-        </div>
-        <div>
-          <div class="op-bar" aria-hidden="true"><span class="ai" id="op-bar-ai" style="flex-basis:84%"></span><span class="hu" id="op-bar-hu" style="flex-basis:16%"></span></div>
-          <div class="op-legend"><span><i style="background:var(--ink)"></i>Adjudicated by AI</span><span><i style="background:var(--amber)"></i>Reviewed by physicians</span></div>
-        </div>
-        <div class="chart-wrap" id="op-chart">
-          <p class="chart-title">More review buys more agreement, with diminishing returns</p>
-          <p class="chart-sub">Agreement with the full committee vs share of events reviewed by physicians</p>
-          <svg viewBox="0 0 520 250" role="img" aria-label="Line chart of agreement versus physician review share: 0% review gives 83% agreement, 16% gives 91%, 33% gives 95%, 47% gives 97%, 100% is the committee reference."></svg>
-          <div class="tip" id="op-tip"></div>
+
+      <div class="sub-block reveal" id="publications">
+        <h3>Publications</h3>
+        <p class="small-lede">Peer-reviewed validation in cardiovascular outcome trials.</p>
+        <div class="pub-list">
+          <a href="https://doi.org/10.1161/CIRCHEARTFAILURE.124.012514" target="_blank" rel="noopener"><span class="jn">Circulation: <i>Heart Failure</i></span><span class="jm">HF-NLP in DELIVER</span><span class="yr">2025 ↗</span></a>
+          <a href="https://doi.org/10.1016/j.jacc.2025.10.055" target="_blank" rel="noopener"><span class="jn">JACC</span><span class="jm">Auto-MACE in PARADISE-MI</span><span class="yr">2025 ↗</span></a>
+          <a href="https://doi.org/10.1001/jamacardio.2023.4859" target="_blank" rel="noopener"><span class="jn">JAMA <i>Cardiology</i></span><span class="jm">NLP in INVESTED</span><span class="yr">2024 ↗</span></a>
+          <a href="https://doi.org/10.1016/j.jchf.2023.02.012" target="_blank" rel="noopener"><span class="jn">JACC: <i>Heart Failure</i></span><span class="jm">NLP in health records</span><span class="yr">2023 ↗</span></a>
         </div>
       </div>
     </div>
-
-    <div class="col chapter-head sub">
-      <h3>The same approach extends to MACE.</h3>
-    </div>
-    <div class="col">
-      <div class="tbl-wrap">
-        <table class="mace">
-          <thead><tr><th>Endpoint</th><th>Events</th><th>Agreement</th></tr></thead>
-          <tbody>
-            <tr><td>Cardiovascular death<span class="sub">CV, non-CV or unknown</span></td><td class="n">455</td><td class="n hi">98%</td></tr>
-            <tr><td>Myocardial infarction</td><td class="n">659</td><td class="n hi">95%</td></tr>
-            <tr><td>Stroke</td><td class="n">167</td><td class="n hi">89%</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="col chapter-head sub">
-      <h3>The trial result does not move.</h3>
-    </div>
-
-    <figure class="wide fig-block">
-      <div class="plate" data-fig="fig5">
-        <div class="frame">
-          <img class="poster" alt="Fig. 5: Forest plot. DELIVER heart-failure hospitalization: committee hazard ratio 0.77 (0.67 to 0.89), AI 0.76 (0.66 to 0.88). PARADISE-MI MACE: committee 0.90 (0.77 to 1.05), Auto-MACE 0.91 (0.78 to 1.07), AI plus human review 0.92 (0.79 to 1.07)." src="" loading="lazy">
-          <video muted playsinline preload="none" aria-hidden="true"></video>
-        </div>
-      </div>
-      <figcaption class="figcap">
-        <span class="fig-n">Fig. 5</span>
-        <span>Hazard ratios (95% CI), prespecified primary analyses.</span>
-        <span class="ctrls">
-          <button class="icon-btn" data-act="replay" aria-label="Replay figure 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button>
-          <button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button>
-          <button class="icon-btn" data-act="toggle" aria-label="Pause figure 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button>
-        </span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- ================= ANJANA ================= -->
-  <section class="chapter wrap" id="copilot">
-    <div class="col chapter-head">
-      <p class="mono-label">4 · Anjana</p>
-      <h2>A cockpit for the people who <em>adjudicate.</em></h2>
-    </div>
-    <div class="col prose">
-      <p>Adjudicators keep the final word. Pivotal trials spend physician time only where it matters; pragmatic trials get committee-grade endpoints instead of diagnosis codes.</p>
-    </div>
-
-    <figure class="wide fig-block">
-      <div class="plate" data-fig="fig6">
-        <div class="frame">
-          <img class="poster" alt="Fig. 6: A sketch of the Anjana application. A queue of events with AI recommendations; a cockpit with the redacted source dossier on the left and the AI recommendation, Reject HF hospitalization, with criteria and evidence counts on the right; a decision form signed by the adjudicator." src="" loading="lazy">
-          <video muted playsinline preload="none" aria-hidden="true"></video>
-        </div>
-      </div>
-      <figcaption class="figcap">
-        <span class="fig-n">Fig. 6</span>
-        <span>The adjudicator workflow. Synthetic case.</span>
-        <span class="ctrls">
-          <button class="icon-btn" data-act="replay" aria-label="Replay figure 6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 12a8.25 8.25 0 1 0 2.42-5.83L3.75 8.6"/><path d="M3.75 3.75V8.6H8.6"/></svg></button>
-          <button class="icon-btn" data-act="expand" aria-label="View full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4H4v4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></svg></button>
-          <button class="icon-btn" data-act="toggle" aria-label="Pause figure 6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg></button>
-        </span>
-      </figcaption>
-    </figure>
-
-
   </section>
 
   <!-- ================= WHY NOW ================= -->
-  <section class="chapter band-alt wrap" id="why-now">
-    <div class="col chapter-head">
-      <p class="mono-label">5 · Why now</p>
-      <h2>AI is filling the pipeline.<br>Every new trial needs endpoints it can <em>trust.</em></h2>
-    </div>
-    <div class="wide opportunity-proof">
-      <article class="stat">
-        <p class="num">15 <svg class="arr" viewBox="0 0 24 12" aria-label="to"><path d="M2 6h19M16 1.5L21 6l-5 4.5"/></svg> 117</p>
-        <h4>AI-enabled drugs in human trials</h4>
-        <p>Early 2022 to December 2025; two independent counts.</p>
-        <a class="src" href="https://doi.org/10.1200/JCO.2026.44.16_suppl.11072" target="_blank" rel="noopener">Jayatunga 2022 · Haque 2026 <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
-      </article>
-      <article class="stat">
-        <p class="num">80–90%</p>
-        <h4>Phase I success for AI-discovered molecules</h4>
-        <p>Against 52% for the industry.</p>
-        <a class="src" href="https://doi.org/10.1016/j.drudis.2024.104009" target="_blank" rel="noopener">Jayatunga et al. 2024 <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
-      </article>
-      <article class="stat">
-        <p class="num">9,000+</p>
-        <h4>Events in ten outcome trials</h4>
-        <p>Each one read by physicians.</p>
-        <a class="src" href="https://doi.org/10.1016/j.jacbts.2023.12.005" target="_blank" rel="noopener">Davidson et al. 2024 <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
-      </article>
-    </div>
-    <div class="col prose mt-block">
-      <p><strong>More drugs in, more events to adjudicate.</strong> Anjana makes committee-grade review affordable for every outcome trial.</p>
-    </div>
-
-
-    <div class="col opportunity-sources">
-      <details>
-        <summary>Sources for section 5</summary>
+  <section class="band wrap" id="why-now" aria-labelledby="why-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Why now</p>
+        <h2 id="why-h">More Drugs In, More Events to Adjudicate</h2>
+        <p class="lede">AI is filling the pipeline, and every new outcome trial needs endpoints that sponsors and regulators trust.</p>
+      </div>
+      <div class="facts">
+        <article class="stat reveal">
+          <p class="num">15 <svg class="arr" viewBox="0 0 24 12" role="img" aria-label="to"><path d="M2 6h19M16 1.5L21 6l-5 4.5"/></svg> 117</p>
+          <h4>AI-enabled drugs in human trials</h4>
+          <p class="small">Early 2022 to December 2025; two independent counts.</p>
+          <a class="src" href="#growth-source-2">Jayatunga 2022 · Haque 2026</a>
+        </article>
+        <article class="stat reveal">
+          <p class="num">80–90%</p>
+          <h4>Phase I success for AI-discovered molecules</h4>
+          <p class="small">Against 52% for the industry. Phase II was not better.</p>
+          <a class="src" href="#growth-source-3">Jayatunga et al. 2024</a>
+        </article>
+        <article class="stat reveal">
+          <p class="num">9,000+</p>
+          <h4>Events in ten outcome trials</h4>
+          <p class="small">Each one read by physicians.</p>
+          <a class="src" href="#growth-source-8">Davidson et al. 2024</a>
+        </article>
+      </div>
+      <p class="takeaway reveal">Anjana makes committee-grade review affordable for every outcome trial.</p>
+      <details class="sources">
+        <summary>Sources</summary>
         <ol class="pubs">
           <li id="growth-source-1"><div><a class="ttl" href="https://doi.org/10.1038/d41573-022-00025-1" target="_blank" rel="noopener">AI in small-molecule drug discovery: a coming wave?</a><span class="meta">Jayatunga MKP, Xie W, Ruder L, Schulze U, Meier C. Nature Reviews Drug Discovery. 2022;21:175–176. About 15 clinical-stage assets across 20 AI-native companies; pipeline growth of about 36% a year, 2010–2021.</span></div></li>
           <li id="growth-source-2"><div><a class="ttl" href="https://doi.org/10.1200/JCO.2026.44.16_suppl.11072" target="_blank" rel="noopener">Clinical-stage AI-enabled therapeutic assets: an industry-wide analysis of scale, clinical progression, and company characteristics</a><span class="meta">Haque W, et al. Journal of Clinical Oncology. 2026;44(16 suppl):11072. Conference abstract; data to 1 December 2025. Uses a broad definition of “AI-enabled”, so it is not directly comparable with [1].</span></div></li>
@@ -910,41 +828,27 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- ================= BEYOND CARDIOVASCULAR ================= -->
-  <section class="chapter wrap" id="expansion">
-    <div class="col chapter-head">
-      <p class="mono-label">6 · Beyond cardiovascular</p>
-      <h2>One engine.<br>Every specialty that counts <em>events.</em></h2>
-    </div>
-    <div class="col prose">
-      <p>Cardiology is where we start. Lung, kidney and metabolic trials adjudicate events too.</p>
-    </div>
-    <div class="wide specialty-grid">
-      <article>
-        <p class="mono-label">Pulmonary · ETHOS</p>
-        <p class="num">8,509 <small>patients</small></p>
-        <h4>Cause-of-death review</h4>
-        <p>Deaths adjudicated by an independent committee. <a class="cite" href="#expansion-source-1" aria-label="Expansion source 1">[1]</a></p>
-      </article>
-      <article>
-        <p class="mono-label">Renal · EMPA-KIDNEY</p>
-        <p class="num">6,609 <small>patients</small></p>
-        <h4>Kidney and safety events</h4>
-        <p>Deaths, kidney injury and safety events adjudicated. <a class="cite" href="#expansion-source-2" aria-label="Expansion source 2">[2]</a></p>
-      </article>
-      <article>
-        <p class="mono-label">Metabolic · SELECT</p>
-        <p class="num">17,604 <small>patients</small></p>
-        <h4>MACE in obesity</h4>
-        <p>The same endpoints Anjana already reads. <a class="cite" href="#expansion-source-3" aria-label="Expansion source 3">[3]</a></p>
-      </article>
-    </div>
-    <div class="col prose mt-block">
-      <p class="evidence-note">Proposed extensions. Each new endpoint is validated against specialist committees before use. These trials show published committee adjudication, not Anjana results.</p>
-    </div>
-    <div class="col opportunity-sources mt-block">
-      <details>
-        <summary>Sources for section 6</summary>
+  <!-- ================= SPECIALTIES ================= -->
+  <section class="band wrap" id="specialties" aria-labelledby="spec-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Beyond cardiology</p>
+        <h2 id="spec-h">One Engine for Every Specialty That Counts Events</h2>
+        <p class="lede">Cardiology is where we start. Lung, kidney and metabolic trials adjudicate events too.</p>
+      </div>
+      <div class="tbl-wrap spec reveal">
+        <table>
+          <thead><tr><th scope="col">Specialty · trial</th><th scope="col">Patients</th><th scope="col">What the committee adjudicated</th></tr></thead>
+          <tbody>
+            <tr><td><b>Pulmonary</b><span class="sub">ETHOS</span></td><td class="n">8,509</td><td>Causes of death, by an independent committee <a class="cite" href="#expansion-source-1" aria-label="Source 1">[1]</a></td></tr>
+            <tr><td><b>Renal</b><span class="sub">EMPA-KIDNEY</span></td><td class="n">6,609</td><td>Deaths, kidney injury and safety events <a class="cite" href="#expansion-source-2" aria-label="Source 2">[2]</a></td></tr>
+            <tr><td><b>Metabolic</b><span class="sub">SELECT</span></td><td class="n">17,604</td><td>MACE in obesity: the endpoints Anjana already reads <a class="cite" href="#expansion-source-3" aria-label="Source 3">[3]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note reveal">Proposed extensions. Each new endpoint is validated against specialist committees before use. These trials show published committee adjudication, not Anjana results.</p>
+      <details class="sources">
+        <summary>Sources</summary>
         <ol class="pubs">
           <li id="expansion-source-1"><div><a class="ttl" href="https://doi.org/10.1164/rccm.202006-2618OC" target="_blank" rel="noopener">Reduced All-Cause Mortality in the ETHOS Trial</a><span class="meta">Martinez FJ, Rabe KF, Ferguson GT, et al. American Journal of Respiratory and Critical Care Medicine. 2021;203:553–564. Intention-to-treat population of 8,509; causes of death adjudicated, when available, by an independent clinical endpoint committee.</span></div></li>
           <li id="expansion-source-2"><div><a class="ttl" href="https://doi.org/10.1056/NEJMoa2204233" target="_blank" rel="noopener">Empagliflozin in Patients with Chronic Kidney Disease</a><span class="meta">EMPA-KIDNEY Collaborative Group. New England Journal of Medicine. 2023;388:117–127. 6,609 patients; blinded adjudication of deaths and selected clinical and safety events.</span></div></li>
@@ -956,70 +860,137 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <!-- ================= THE LAB ================= -->
-  <section class="chapter band-alt wrap" id="lab">
-    <div class="col chapter-head">
-      <p class="mono-label">7 · The lab</p>
-      <h2>Built where the trials are <em>adjudicated.</em></h2>
-    </div>
-    <div class="col prose">
-      <p>Anjana comes from the Brigham and Women's Hospital Clinical Trials Endpoints Center, Mass General Brigham and Harvard Medical School, whose committees have adjudicated large global cardiovascular trials.</p>
-    </div>
-
-    <div class="wide people">
-      <article class="person">
-        <span class="mono-ini" aria-hidden="true">SS</span>
-        <div><p class="mono-label">Senior investigator · MD</p><h4>Scott D. Solomon</h4><p>Professor of Medicine, Harvard Medical School. Leads the Clinical Trials Endpoints Center.</p></div>
-      </article>
-      <article class="person">
-        <span class="mono-ini" aria-hidden="true">JC</span>
-        <div><p class="mono-label">Senior investigator · MD, MPH</p><h4>Jonathan W. Cunningham</h4><p>Cardiologist, Brigham and Women's Hospital. Senior author of the studies.</p></div>
-      </article>
-      <article class="person">
-        <span class="mono-ini" aria-hidden="true">PM</span>
-        <div><p class="mono-label">Lead researcher · PhD</p><h4>Pablo M. Martí Castellote</h4><p>Brigham and Women's Hospital and the Broad Institute. First author of the studies.</p></div>
-      </article>
+  <!-- ================= TEAM ================= -->
+  <section class="band wrap" id="team" aria-labelledby="team-h">
+    <div class="page">
+      <div class="head reveal">
+        <p class="eyebrow">Team</p>
+        <h2 id="team-h">Built Where the Trials Are Adjudicated</h2>
+      </div>
+      <div class="prose reveal">
+        <p>Anjana comes from the Brigham and Women's Hospital Clinical Trials Endpoints Center, Mass General Brigham and Harvard Medical School, whose committees have adjudicated large global cardiovascular trials.</p>
+      </div>
+      <!-- TODO: square headshots for each person (same crop, monochrome-friendly), if the team wants photos. -->
+      <div class="people">
+        <article class="person reveal">
+          <div><h4>Scott D. Solomon</h4><p class="role">MD · Senior investigator</p></div>
+          <p>Professor of Medicine, Harvard Medical School. Leads the Clinical Trials Endpoints Center.</p>
+        </article>
+        <article class="person reveal">
+          <div><h4>Jonathan W. Cunningham</h4><p class="role">MD, MPH · Senior investigator</p></div>
+          <p>Cardiologist, Brigham and Women's Hospital. Senior author of the studies.</p>
+        </article>
+        <article class="person reveal">
+          <div><h4>Pablo M. Martí Castellote</h4><p class="role">PhD · Lead researcher</p></div>
+          <p>Brigham and Women's Hospital and the Broad Institute. First author of the studies.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="contact wrap" id="contact">
-    <div class="wide">
-      <div class="prose">
-        <p class="mono-label">8 · Partners and investors</p>
-        <h2>We are building.</h2>
-        <p class="contact-lede">If you run trials, adjudicate them or invest in the infrastructure behind them, we would like to talk.</p>
+  <!-- ================= SECURITY ================= -->
+  <section class="band security wrap" id="security" aria-labelledby="sec-h">
+    <div class="page grid">
+      <div class="head reveal">
+        <p class="eyebrow">Security</p>
+        <h2 id="sec-h">An Audit Trail for Every Decision</h2>
       </div>
-      <div>
-        <p class="mono-label">Write to us</p>
-        <div class="addr"><code id="addr">pmarticastellote@bwh.harvard.edu</code><button class="btn" id="copy-addr" type="button">Copy address</button></div>
+      <div class="prose reveal">
+        <p>Each decision carries the criteria checked, the quoted source sentences and the adjudicator's sign-off, so a reviewer can trace the endpoint back to the record. Records shown on this site are synthetic.</p>
+        <p class="todo"><b>TODO:</b>Describe hosting, data handling, de-identification, access control and audit logging as actually implemented. Add certification badges only for certifications held (none are claimed today).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="closing wrap" id="contact" aria-labelledby="contact-h">
+    <div class="page">
+      <h2 id="contact-h" class="reveal">Talk to the Team</h2>
+      <p class="lede reveal">If you run trials, adjudicate them or invest in the infrastructure behind them, we would like to hear from you.</p>
+      <div class="actions reveal">
+        <a class="btn btn-primary" href="mailto:pmarticastellote@bwh.harvard.edu?subject=Anjana">Email Us</a>
+        <span class="addr" id="addr">pmarticastellote@bwh.harvard.edu</span>
+        <button class="copy" id="copy-addr" type="button">Copy</button>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <div class="wide">
-    <span>Anjana takes its name from the anjanas, the benevolent spirits of Cantabrian mythology. Figures re-draw published results from DELIVER and PARADISE-MI; records shown are synthetic. Sponsor names identify each trial's funder and do not imply endorsement of Anjana.</span>
-    <span>© 2026 Anjana</span>
+<footer class="site-footer wrap">
+  <div class="page">
+    <div class="footer-cols">
+      <div>
+        <a class="brand" href="#top" aria-label="Anjana, back to top">
+          <svg viewBox="0 0 30 20" aria-hidden="true"><path class="lens" d="M15 3.1a8.5 8.5 0 0 1 0 13.8a8.5 8.5 0 0 1 0-13.8z"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <b>Anjana</b>
+        </a>
+        <p>AI copilot for clinical events committees.<br>Brigham and Women's Hospital · Harvard Medical School.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="#method">Method</a></li><li><a href="#adjudication">Adjudication</a></li><li><a href="#source-evidence">Source Evidence</a></li><li><a href="#triage">Triage</a></li><li><a href="#policy">Review Policy</a></li></ul>
+      </div>
+      <div>
+        <h4>Research</h4>
+        <ul><li><a href="#evidence">Evidence</a></li><li><a href="#publications">Publications</a></li><li><a href="#why-now">Why Now</a></li><li><a href="#specialties">Specialties</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#team">Team</a></li><li><a href="#security">Security</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Anjana takes its name from the anjanas, the benevolent spirits of Cantabrian mythology. Figures re-draw published results from DELIVER and PARADISE-MI; records shown are synthetic. Sponsor names identify each trial's funder and do not imply endorsement of Anjana.</p>
+      <p>© 2026 Anjana</p>
+    </div>
   </div>
 </footer>
 
 <script>
 (() => {
-  /* ---------------- theme-aware animated figures ---------------- */
   const root = document.documentElement;
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const theme = () => root.dataset.theme === 'dark' ? 'dark' : root.dataset.theme === 'light' ? 'light' : (mq.matches ? 'dark' : 'light');
-  const plates = [...document.querySelectorAll('.plate[data-fig]')];
+  const theme = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
+  const saved = () => { try { return localStorage.getItem('anjana-theme'); } catch { return null; } };
+
+  /* ---------------- theme ---------------- */
   const themeToggle = document.getElementById('theme-toggle');
   themeToggle.addEventListener('click', () => {
     const next = theme() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('anjana-theme', next); } catch {}
   });
+  const followSystem = () => { const s = saved(); if (s !== 'light' && s !== 'dark') root.dataset.theme = mq.matches ? 'dark' : 'light'; };
+  mq.addEventListener ? mq.addEventListener('change', followSystem) : mq.addListener(followSystem);
 
+  /* ---------------- header: solid after scrolling ---------------- */
+  const header = document.getElementById('site-header');
+  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------------- mobile menu ---------------- */
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menu-btn');
+  const setMenu = open => {
+    menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    root.classList.toggle('menu-open', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  window.matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* ---------------- entrance and section fades ---------------- */
+  requestAnimationFrame(() => document.querySelectorAll('.rise').forEach(el => el.classList.add('is-in')));
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(el => el.classList.add('is-in'));
+
+  /* ---------------- theme-aware animated figures ---------------- */
+  const plates = [...document.querySelectorAll('.plate[data-fig]')];
   function setSources(p, force) {
     const id = p.dataset.fig, th = theme();
     if (p.dataset.th === th && !force) return;
@@ -1028,8 +999,9 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     img.src = `media/${id}-${th}.jpg`;
     v.poster = `media/${id}-${th}.jpg`;
     if (p.dataset.loaded) {
-      const wasPlaying = !v.paused;
+      const wasPlaying = !v.paused, t = v.currentTime;
       v.src = `media/${id}-${th}.mp4`;
+      v.addEventListener('loadedmetadata', () => { try { v.currentTime = t; } catch (_) {} }, { once: true });
       if (wasPlaying) v.play().catch(() => {});
     }
   }
@@ -1038,48 +1010,47 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     p.dataset.loaded = '1';
     const v = p.querySelector('video');
     v.src = `media/${p.dataset.fig}-${p.dataset.th}.mp4`;
-    v.addEventListener('playing', () => { p.querySelector('img.poster').style.visibility = 'hidden'; }, { once: false });
+    v.addEventListener('playing', () => { p.querySelector('img.poster').style.visibility = 'hidden'; });
   }
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2"/></svg>';
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>';
   function setToggle(p, playing) {
-    const fig = p.closest('figure'); if (!fig) return;
-    const b = fig.querySelector('[data-act="toggle"]'); if (!b) return;
-    b.innerHTML = playing
-      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13" style="stroke-width:2.25"/></svg>'
-      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>';
-    b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (p.dataset.fig === 'hero' ? 'animation' : 'figure ' + p.dataset.fig.replace('fig', '')));
+    const b = p.closest('figure')?.querySelector('[data-act="toggle"]'); if (!b) return;
+    b.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + (p.dataset.label || 'figure'));
   }
   plates.forEach(p => {
     setSources(p, true);
-    const v = p.querySelector('video');
+    const v = p.querySelector('video'), fig = p.closest('figure'), label = p.dataset.label || 'figure';
     v.addEventListener('play', () => setToggle(p, true));
     v.addEventListener('pause', () => setToggle(p, false));
     v.addEventListener('ended', () => setToggle(p, false));
     setToggle(p, false);
-    const fig = p.closest('figure');
-    fig.querySelectorAll('[data-act]').forEach(btn => btn.addEventListener('click', () => {
-      load(p);
-      p.dataset.user = '1';
-      if (btn.dataset.act === 'expand') {
-        try {
-          if (v.requestFullscreen) { v.requestFullscreen().then(() => v.play().catch(() => {})).catch(() => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); }
-          else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); v.play().catch(() => {}); }
-        } catch (_) {}
-        return;
-      }
-      if (btn.dataset.act === 'replay') { v.currentTime = 0; v.play().catch(() => {}); }
-      else if (v.paused) { v.play().catch(() => {}); } else { v.pause(); p.dataset.userPaused = '1'; }
-      if (btn.dataset.act !== 'toggle' || !v.paused) delete p.dataset.userPaused;
-    }));
+    fig.querySelectorAll('[data-act]').forEach(btn => {
+      if (btn.dataset.act === 'replay') btn.setAttribute('aria-label', 'Replay ' + label);
+      if (btn.dataset.act === 'expand') btn.setAttribute('aria-label', 'View ' + label + ' full screen');
+      btn.addEventListener('click', () => {
+        load(p);
+        if (btn.dataset.act === 'expand') {
+          try {
+            if (v.requestFullscreen) { v.requestFullscreen().then(() => v.play().catch(() => {})).catch(() => { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); }
+            else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); v.play().catch(() => {}); }
+          } catch (_) {}
+          return;
+        }
+        if (btn.dataset.act === 'replay') { v.currentTime = 0; v.play().catch(() => {}); delete p.dataset.userPaused; }
+        else if (v.paused) { v.play().catch(() => {}); delete p.dataset.userPaused; }
+        else { v.pause(); p.dataset.userPaused = '1'; }
+      });
+    });
   });
   const onTheme = () => {
     const isDark = theme() === 'dark';
     themeToggle.setAttribute('aria-pressed', String(isDark));
-    themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
     plates.forEach(p => setSources(p));
   };
   onTheme();
-  themeToggle.hidden = false;
-  mq.addEventListener ? mq.addEventListener('change', onTheme) : mq.addListener(onTheme);
   new MutationObserver(onTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   if ('IntersectionObserver' in window) {
@@ -1090,7 +1061,7 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
       if (e.isIntersecting && e.intersectionRatio >= 0.45) {
         if (p.dataset.userPaused) return;
         load(p);
-        if (!p.dataset.started && p.dataset.fig !== 'hero') { p.dataset.started = '1'; try { v.currentTime = 0; } catch (_) {} }
+        if (!p.dataset.started && !v.loop) { p.dataset.started = '1'; try { v.currentTime = 0; } catch (_) {} }
         v.play().catch(() => {});
       } else if (!v.paused) { v.pause(); }
     }), { threshold: [0, 0.45, 0.8] });
@@ -1099,8 +1070,9 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     plates.forEach(load);
   }
   // narrative figures hold their last frame, then restart after a pause
-  plates.filter(p => p.dataset.fig !== 'hero').forEach(p => {
+  plates.forEach(p => {
     const v = p.querySelector('video');
+    if (v.loop) return;
     v.addEventListener('ended', () => {
       setTimeout(() => {
         const r = p.getBoundingClientRect();
@@ -1109,21 +1081,21 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     });
   });
 
-  /* ---------------- inline source links ---------------- */
-  document.querySelectorAll('a.cite').forEach(link => link.addEventListener('click', () => {
-    const target = document.getElementById(link.hash.slice(1));
-    const details = target?.closest('details');
-    if (details) details.open = true;
-  }));
+  /* ---------------- source links open their list ---------------- */
   const openHashSource = () => {
-    const target = document.getElementById(location.hash.slice(1));
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
     const details = target?.closest('details');
     if (details) details.open = true;
   };
+  document.querySelectorAll('a[href^="#growth-source"], a[href^="#expansion-source"]').forEach(link => link.addEventListener('click', () => {
+    const details = document.getElementById(link.hash.slice(1))?.closest('details');
+    if (details) details.open = true;
+  }));
   openHashSource();
   window.addEventListener('hashchange', openHashSource);
 
-  /* ---------------- operating point ---------------- */
+  /* ---------------- review policy ---------------- */
   const OP = [
     { review: 0,   agree: 83,  sub: 'agreement with the full committee · κ 0.52' },
     { review: 16,  agree: 91,  sub: 'agreement with the full committee · κ 0.73' },
@@ -1139,28 +1111,28 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
   const NS = 'http://www.w3.org/2000/svg';
   const el = (n, a, parent = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); parent.appendChild(e); return e; };
   [50, 60, 70, 80, 90, 100].forEach(v => {
-    el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--rule)', 'stroke-width': 1 });
-    const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-family': 'var(--f-mono)', 'font-size': 11 }); t.textContent = v + '%';
+    el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--line)', 'stroke-width': 1 });
+    const t = el('text', { x: m.l - 10, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--ink-3)', 'font-family': 'var(--f-mono)', 'font-size': 11 }); t.textContent = v + '%';
   });
   [0, 25, 50, 75, 100].forEach(v => {
-    const t = el('text', { x: x(v), y: H - m.b + 20, 'text-anchor': v === 0 ? 'start' : v === 100 ? 'end' : 'middle', fill: 'var(--muted)', 'font-family': 'var(--f-mono)', 'font-size': 11 }); t.textContent = v + '%';
+    const t = el('text', { x: x(v), y: H - m.b + 20, 'text-anchor': v === 0 ? 'start' : v === 100 ? 'end' : 'middle', fill: 'var(--ink-3)', 'font-family': 'var(--f-mono)', 'font-size': 11 }); t.textContent = v + '%';
   });
-  const xl = el('text', { x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-family': 'var(--f-body)', 'font-size': 11.5 }); xl.textContent = 'Events reviewed by physicians';
-  el('path', { d: OP.map((p, i) => (i ? 'L' : 'M') + x(p.review) + ' ' + y(p.agree)).join(' '), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+  const xl = el('text', { x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle', fill: 'var(--ink-3)', 'font-family': 'var(--f-sans)', 'font-size': 11.5 }); xl.textContent = 'Events reviewed by physicians';
+  el('path', { d: OP.map((p, i) => (i ? 'L' : 'M') + x(p.review) + ' ' + y(p.agree)).join(' '), fill: 'none', stroke: 'var(--ink-strong)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
   const dots = OP.map((p, i) => {
     const g = el('g', { cursor: 'pointer' });
     el('circle', { cx: x(p.review), cy: y(p.agree), r: 16, fill: 'transparent' }, g);
-    const c = el('circle', { cx: x(p.review), cy: y(p.agree), r: 5, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 2 }, g);
+    const c = el('circle', { cx: x(p.review), cy: y(p.agree), r: 4.5, fill: 'var(--surface)', stroke: 'var(--ink-strong)', 'stroke-width': 1.5 }, g);
     g.addEventListener('mouseenter', () => {
       tip.textContent = i === 4 ? 'Committee · reference' : `${p.review}% reviewed, ${p.agree}% agreement`;
-      const r = svg.getBoundingClientRect(), s = r.width / W;
+      const s = svg.getBoundingClientRect().width / W;
       tip.style.left = (x(p.review) * s) + 'px'; tip.style.top = (svg.offsetTop + y(p.agree) * s) + 'px'; tip.style.opacity = 1;
     });
     g.addEventListener('mouseleave', () => tip.style.opacity = 0);
-    g.addEventListener('click', () => { const inp = document.getElementById('op-' + i); inp.checked = true; setOp(i); });
+    g.addEventListener('click', () => { document.getElementById('op-' + i).checked = true; setOp(i); });
     return c;
   });
-  const lbl = el('text', { 'font-family': 'var(--f-mono)', 'font-size': 11.5, fill: 'var(--ink)' });
+  const lbl = el('text', { 'font-family': 'var(--f-mono)', 'font-size': 11.5, fill: 'var(--ink-strong)' });
   function setOp(i) {
     const p = OP[i];
     document.getElementById('op-review').textContent = p.review + '%';
@@ -1168,7 +1140,7 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     document.getElementById('op-agree-sub').textContent = p.sub;
     document.getElementById('op-bar-ai').style.flexBasis = (100 - p.review) + '%';
     document.getElementById('op-bar-hu').style.flexBasis = p.review + '%';
-    dots.forEach((c, j) => { c.setAttribute('r', j === i ? 8 : 5); c.setAttribute('fill', j === i ? 'var(--amber)' : 'var(--paper)'); c.setAttribute('stroke', j === i ? 'var(--paper)' : 'var(--ink)'); });
+    dots.forEach((c, j) => { c.setAttribute('r', j === i ? 7 : 4.5); c.setAttribute('fill', j === i ? 'var(--signal-review)' : 'var(--surface)'); c.setAttribute('stroke', j === i ? 'var(--surface)' : 'var(--ink-strong)'); });
     const off = [[12, 4, 'start'], [-12, -10, 'end'], [-12, -10, 'end'], [-12, -10, 'end'], [-12, 20, 'end']][i];
     lbl.setAttribute('x', x(p.review) + off[0]);
     lbl.setAttribute('y', y(p.agree) + off[1]);
@@ -1178,42 +1150,6 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
   }
   document.querySelectorAll('input[name="op"]').forEach(inp => inp.addEventListener('change', () => setOp(+inp.value)));
   setOp(+document.querySelector('input[name="op"]:checked').value);
-
-  /* ---------------- copy address ---------------- */
-  const cb = document.getElementById('copy-addr');
-  cb.addEventListener('click', () => {
-    const t = document.getElementById('addr').textContent;
-    const done = () => { cb.textContent = 'Copied'; setTimeout(() => cb.textContent = 'Copy address', 1600); };
-    try {
-      navigator.clipboard.writeText(t).then(done, () => { selectAddr(); cb.textContent = 'Press ⌘C / Ctrl+C'; });
-    } catch (_) { selectAddr(); cb.textContent = 'Press ⌘C / Ctrl+C'; }
-  });
-  function selectAddr() { const r = document.createRange(); r.selectNodeContents(document.getElementById('addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-
-  /* ---------------- hero art: scroll-linked fan ---------------- */
-  // Transform-only, one write per frame, mapped straight from scroll so it tracks the finger with no lag.
-  (() => {
-    const art = document.querySelector('.hero-art');
-    const hero = document.querySelector('.hero');
-    if (!art || !hero) return;
-    const layers = [...art.querySelectorAll('.ha-layer')].map(el => ({ el, k: +el.dataset.k }));
-    let range = 1, last = -1, raf = 0;
-    const measure = () => { range = Math.max(1, hero.offsetHeight * 0.8); };
-    const draw = () => {
-      raf = 0;
-      const p = reduce.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / range));
-      if (p === last) return;
-      last = p;
-      art.style.transform = `translate3d(0, ${(p * 60).toFixed(2)}px, 0) rotate(${(p * 2).toFixed(3)}deg)`;
-      for (const { el, k } of layers) {
-        el.style.transform = `translate3d(${(-5 * k * p).toFixed(2)}px, ${(7 * k * p).toFixed(2)}px, 0) rotate(${(4 * k * p).toFixed(3)}deg)`;
-      }
-    };
-    const request = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    measure(); draw();
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', () => { measure(); last = -1; request(); }, { passive: true });
-  })();
 
   /* ---------------- hero rotating word ---------------- */
   (function () {
@@ -1258,7 +1194,15 @@ footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }, 3200);
   })();
 
-  if (reduce.matches) document.body.classList.add('reduced');
+  /* ---------------- copy address ---------------- */
+  const cb = document.getElementById('copy-addr');
+  const selectAddr = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  cb.addEventListener('click', () => {
+    const t = document.getElementById('addr').textContent;
+    const done = () => { cb.textContent = 'Copied'; setTimeout(() => cb.textContent = 'Copy', 1600); };
+    try { navigator.clipboard.writeText(t).then(done, () => { selectAddr(); cb.textContent = 'Press ⌘C / Ctrl+C'; }); }
+    catch (_) { selectAddr(); cb.textContent = 'Press ⌘C / Ctrl+C'; }
+  });
 })();
 </script>
 </body>

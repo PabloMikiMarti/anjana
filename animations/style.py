@@ -16,10 +16,12 @@ except Exception:
 
 THEME = os.environ.get("THEME", "light")
 PALETTES = {
-    "light": dict(plate="#E9ECE6", ink="#121A21", muted="#5D6871", rule="#BCC3BA",
-                  accent="#B3262E", amber="#B87806", soft="#F7F8F5", faint="#DCE0D9", wash="#EBDDBD", redact="#121A21"),
-    "dark": dict(plate="#151B20", ink="#E6EAE5", muted="#93A0A8", rule="#3A454C",
-                 accent="#EE5A5F", amber="#E3A63B", soft="#1C242A", faint="#26313A", wash="#4A3D22", redact="#06090B"),
+    # Warm monochrome, matching the site tokens: plate = --surface, ink = --ink-strong,
+    # accent = --signal-ai (muted rose), amber = --signal-review (muted sand).
+    "light": dict(plate="#F2F1EE", ink="#0F0E0D", muted="#64625F", rule="#C8C5C0",
+                  accent="#A4473F", amber="#A87A26", soft="#FAFAF9", faint="#E2DFDA", wash="#EADCC0", redact="#0F0E0D"),
+    "dark": dict(plate="#1A1918", ink="#FAFAF9", muted="#9D9B98", rule="#3B3936",
+                 accent="#E0A3A3", amber="#D8BE93", soft="#242220", faint="#2E2C2A", wash="#4B4030", redact="#0A0908"),
 }
 P = PALETTES[THEME]
 

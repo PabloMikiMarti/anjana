@@ -37,7 +37,14 @@ for entry in "${ALL[@]}"; do
     dest="../media/$out-$theme"
     ffmpeg -y -loglevel error -i "$src" -c:v libx264 -preset veryfast -crf 23 \
       -pix_fmt yuv420p -movflags +faststart -an "$dest.mp4"
-    ffmpeg -y -loglevel error -sseof -0.5 -i "$dest.mp4" -frames:v 1 -q:v 2 "$dest.jpg"
+    # posters: the final frame, except where a mid-sequence beat reads better as a still
+    case "$out" in
+      hero) seek=(-ss 8.5) ;;    # loop: all three lanes populated
+      fig1) seek=(-ss 12.5) ;;   # beat 5/7: the full committee process
+      fig6) seek=(-ss 10.75) ;;  # beat 3/5: criterion linked to its sentence
+      *)    seek=(-sseof -0.5) ;;
+    esac
+    ffmpeg -y -loglevel error "${seek[@]}" -i "$dest.mp4" -frames:v 1 -q:v 2 "$dest.jpg"
     echo "wrote $dest.mp4 and $dest.jpg"
   done
 done
