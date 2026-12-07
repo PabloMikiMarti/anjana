@@ -224,20 +224,19 @@ h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: -0.004em; font-we
 /* ===================== hero ===================== */
 .hero { padding-top: clamp(var(--s-8), 4rem + 5vw, 160px); padding-bottom: var(--section); }
 .hero .eyebrow { margin-bottom: var(--s-5); }
-/* Hero sentence, two lines: "Making adjudication <word>," / "so it becomes the default."
+/* Hero sentence, two lines: "Making adjudication <word>" / "so it becomes the default."
    Above 760px the size follows the viewport so the longest first line (~13.7em) always fits the page;
-   below it, the rotating word drops under "Making adjudication" and keeps the comma with it. */
+   below it, the rotating word drops under "Making adjudication" onto its own line. */
 .hero-title { text-wrap: wrap; }
 .hero-title .nowrap { white-space: nowrap; }
 .hero-title .br-narrow { display: none; }
 .display.hero-title { font-size: min(6.1vw, 5.6rem); }
 @media (max-width: 760px) { .hero-title .br-narrow { display: inline; } .display.hero-title { font-size: var(--t-hero-sentence); } }
-/* rotating word, set in italic: the old word unwinds from its last letter while the new one writes in
+/* rotating word: the old word unwinds from its last letter while the new one writes in
    from its first, each letter rolling on a cylinder through a soft blur (paused on hover and when the
    hero is off screen) */
 .rotator { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in: cubic-bezier(.55, 0, .75, .2);
   position: relative; display: inline-grid; vertical-align: baseline; white-space: nowrap;
-  font-style: italic; letter-spacing: -0.01em;
   box-sizing: content-box; padding: .32em .3em; margin: -.32em -.3em;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 .3em, #000 calc(100% - .3em), transparent 100%), linear-gradient(to right, #000 calc(100% - .3em), transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 .3em, #000 calc(100% - .3em), transparent 100%), linear-gradient(to right, #000 calc(100% - .3em), transparent 100%);
@@ -523,7 +522,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
   <!-- ================= HERO ================= -->
   <section class="hero wrap" id="top">
     <div class="page">
-      <h1 class="display hero-title rise" style="--delay:60ms" aria-label="Making adjudication scalable, reliable, affordable, fast and auditable, so it becomes the default."><span aria-hidden="true">Making adjudication<br class="br-narrow"> <span class="nowrap"><span class="rotator" data-words="scalable reliable affordable fast auditable" data-start="2"><span class="rot-word is-current">affordable</span></span>,</span><br> so it becomes<br class="br-narrow"> the default.</span></h1>
+      <h1 class="display hero-title rise" style="--delay:60ms" aria-label="Making adjudication scalable, reliable, affordable, fast and auditable so it becomes the default."><span aria-hidden="true">Making adjudication<br class="br-narrow"> <span class="nowrap"><span class="rotator" data-words="scalable reliable affordable fast auditable" data-start="2"><span class="rot-word is-current">affordable</span></span></span><br> so it becomes<br class="br-narrow"> the default.</span></h1>
       <p class="lede rise" style="--delay:120ms">Anjana reads every event dossier first and sends physicians only the cases that need them.</p>
       <div class="actions rise" style="--delay:180ms">
         <a class="btn btn-primary" href="#contact">Talk to Us</a>
@@ -1212,7 +1211,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
       const e = document.createElement('span');
       e.className = 'rot-word'; rot.appendChild(e); return build(w, e);
     });
-    // the width eases on the same curve as the letters, so the comma glides with the word
+    // the width eases on the same curve as the letters as the word changes
     const fit = () => { rot.style.width = els[i].offsetWidth + 'px'; };
     fit();
     if (document.fonts) document.fonts.ready.then(() => fit());
