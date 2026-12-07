@@ -233,8 +233,8 @@ h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: -0.004em; font-we
 .display.hero-title { font-size: min(6.1vw, 5.6rem); }
 @media (max-width: 760px) { .hero-title .br-narrow { display: inline; } .display.hero-title { font-size: var(--t-hero-sentence); } }
 /* rotating word, set in italic: the old word unwinds from its last letter while the new one writes in
-   from its first, each letter rolling on a cylinder through a soft blur; a hairline under the word fills
-   while it rests and wipes away on the change (paused on hover and when the hero is off screen) */
+   from its first, each letter rolling on a cylinder through a soft blur (paused on hover and when the
+   hero is off screen) */
 .rotator { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-in: cubic-bezier(.55, 0, .75, .2);
   position: relative; display: inline-grid; vertical-align: baseline; white-space: nowrap;
   font-style: italic; letter-spacing: -0.01em;
@@ -242,21 +242,18 @@ h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: -0.004em; font-we
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 .3em, #000 calc(100% - .3em), transparent 100%), linear-gradient(to right, #000 calc(100% - .3em), transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 .3em, #000 calc(100% - .3em), transparent 100%), linear-gradient(to right, #000 calc(100% - .3em), transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
-  transition: width .75s var(--ease-out) .12s; }
+  transition: width .55s var(--ease-out) .08s; }
 .rot-word { grid-area: 1 / 1; justify-self: start; white-space: nowrap; perspective: 4em; }
 .rot-word .ch { display: inline-block; opacity: 0; filter: blur(.06em);
   transform-origin: 50% 50% -.45em; transform: translate3d(0, .35em, 0) rotateX(-75deg); }
 .rot-word.is-current .ch { opacity: 1; filter: blur(0); transform: none;
-  transition: transform .9s var(--ease-out), opacity .5s var(--ease-out), filter .6s var(--ease-out);
-  transition-delay: calc(140ms + var(--i) * 32ms); }
+  transition: transform .65s var(--ease-out), opacity .38s var(--ease-out), filter .45s var(--ease-out);
+  transition-delay: calc(90ms + var(--i) * 22ms); }
 .rot-word.is-out .ch { opacity: 0; filter: blur(.06em); transform: translate3d(0, -.35em, 0) rotateX(75deg);
-  transition: transform .5s var(--ease-in), opacity .32s linear .08s, filter .4s var(--ease-in);
-  transition-delay: calc((var(--n) - 1 - var(--i)) * 22ms); }
+  transition: transform .38s var(--ease-in), opacity .24s linear .06s, filter .3s var(--ease-in);
+  transition-delay: calc((var(--n) - 1 - var(--i)) * 15ms); }
 .rot-word.no-anim .ch { transition: none; }
-.rot-bar { position: absolute; left: .3em; right: .3em; bottom: calc(.3em + .02em); height: max(1px, .022em);
-  background: var(--line-strong); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-.js .rot-bar { will-change: transform; }
-@media (prefers-reduced-motion: reduce) { .rotator, .rot-word .ch { transition: none !important; } .rot-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rotator, .rot-word .ch { transition: none !important; } }
 .hero .lede { margin-top: var(--s-6); max-width: 36rem; }
 .hero .actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
 .hero figure { margin-top: clamp(var(--s-8), 3rem + 4vw, var(--s-10)); }
@@ -526,7 +523,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
   <!-- ================= HERO ================= -->
   <section class="hero wrap" id="top">
     <div class="page">
-      <h1 class="display hero-title rise" style="--delay:60ms" aria-label="Making adjudication scalable, reliable, affordable, fast and auditable, so it becomes the default."><span aria-hidden="true">Making adjudication<br class="br-narrow"> <span class="nowrap"><span class="rotator" data-words="scalable reliable affordable fast auditable" data-start="2"><span class="rot-word is-current">affordable</span><span class="rot-bar"></span></span>,</span><br> so it becomes<br class="br-narrow"> the default.</span></h1>
+      <h1 class="display hero-title rise" style="--delay:60ms" aria-label="Making adjudication scalable, reliable, affordable, fast and auditable, so it becomes the default."><span aria-hidden="true">Making adjudication<br class="br-narrow"> <span class="nowrap"><span class="rotator" data-words="scalable reliable affordable fast auditable" data-start="2"><span class="rot-word is-current">affordable</span></span>,</span><br> so it becomes<br class="br-narrow"> the default.</span></h1>
       <p class="lede rise" style="--delay:120ms">Anjana reads every event dossier first and sends physicians only the cases that need them.</p>
       <div class="actions rise" style="--delay:180ms">
         <a class="btn btn-primary" href="#contact">Talk to Us</a>
@@ -1195,7 +1192,6 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
     const rot = document.querySelector('.rotator');
     if (!rot) return;
     const words = rot.dataset.words.split(' ');
-    const bar = rot.querySelector('.rot-bar');
     let i = +rot.dataset.start || 0;
     // split into letters, keeping the "ff" ligature whole; --i / --n drive the staggered roll
     const build = (w, el) => {
@@ -1214,42 +1210,36 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
     const els = words.map((w, k) => {
       if (k === i) return build(w, first);
       const e = document.createElement('span');
-      e.className = 'rot-word'; rot.insertBefore(e, bar); return build(w, e);
+      e.className = 'rot-word'; rot.appendChild(e); return build(w, e);
     });
     // the width eases on the same curve as the letters, so the comma glides with the word
     const fit = () => { rot.style.width = els[i].offsetWidth + 'px'; };
     fit();
     if (document.fonts) document.fonts.ready.then(() => fit());
     addEventListener('resize', () => fit());
-    if (reduce.matches || !bar || !bar.animate) return;
+    if (reduce.matches) return;
 
-    const DWELL = 2600, SETTLE = 950;
-    let timer = null, held = 0;        // held > 0 while hovered, hidden or off screen
-    const fill = () => {
-      timer = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-        { duration: DWELL, easing: 'cubic-bezier(.4, 0, .6, 1)', fill: 'forwards' });
-      if (held) timer.pause();
-      timer.finished.then(next, () => {});
-    };
+    const CYCLE = 2400;
+    let held = 0, timer = null;        // held > 0 while hovered, hidden or off screen
     const next = () => {
       const out = els[i];
       i = (i + 1) % els.length;
       out.classList.replace('is-current', 'is-out');
       els[i].classList.add('is-current');
       fit();
-      // the hairline wipes off to the right as the word changes, then refills once the new word lands
-      bar.animate([{ transform: 'scaleX(1)', transformOrigin: 'right' }, { transform: 'scaleX(0)', transformOrigin: 'right' }],
-        { duration: 600, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' });
       setTimeout(() => {
         out.classList.add('no-anim'); out.classList.remove('is-out');
         void out.offsetWidth; out.classList.remove('no-anim');
-      }, 800);
-      setTimeout(fill, SETTLE);
+      }, 600);
     };
+    const schedule = ms => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { timer = null; if (!held) { next(); schedule(CYCLE); } }, ms);
+    };
+    // on release the word waits a short beat before moving on, so it never changes the instant you look
     const hold = d => {
       held = Math.max(0, held + d);
-      if (!timer) return;
-      if (held) timer.pause(); else if (timer.playState === 'paused') timer.play();
+      if (held) { clearTimeout(timer); timer = null; } else if (!timer) schedule(CYCLE / 2);
     };
     const title = rot.closest('h1');
     let hoverHeld = false;   // mouse only: a tap on a phone would never send the matching leave
@@ -1265,7 +1255,7 @@ td .sub { display: block; font-size: var(--t-caption); color: var(--ink-3); }
         if (!e.isIntersecting !== offHeld) { offHeld = !e.isIntersecting; hold(offHeld ? 1 : -1); }
       }).observe(title);
     }
-    setTimeout(fill, 600);
+    schedule(CYCLE);
   })();
 
   /* ---------------- copy address ---------------- */
